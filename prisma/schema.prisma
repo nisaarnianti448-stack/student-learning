@@ -1,0 +1,371 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// ENUMS (Sesuai ERD.md)
+// ============================================================================
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum PackageType {
+  REMEDIAL
+  REINFORCEMENT
+  ADVANCE
+}
+
+enum AssessmentType {
+  PRETEST
+  QUIZ
+  FORMATIVE
+  POSTTEST
+}
+
+enum QuestionCategory {
+  KONSEP_INTERPRETASI
+  PROSEDUR_PERHITUNGAN
+}
+
+enum Difficulty {
+  MUDAH
+  SEDANG
+  SULIT
+}
+
+enum ExpertStatus {
+  DRAF
+  LAYAK
+  REVISI
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  SUBMITTED
+  TIMEOUT_INCOMPLETE
+  AUTO_SUBMITTED_PHASE_CLOSED
+}
+
+enum ChapterStatus {
+  MENUNGGU
+  PRIORITAS
+  SEDANG_DIPELAJARI
+  TUNTAS
+  SELESAI_PERLU_PENGUATAN
+  BELUM_SELESAI
+}
+
+enum MasteryStage {
+  PRETEST
+  QUIZ
+  FORMATIVE_1
+  FORMATIVE_2
+}
+
+enum FuzzyLogStatus {
+  VALID
+  BELUM_TERSEDIA
+  NO_ACTIVE_RULE
+}
+
+// ============================================================================
+// 1. PENGGUNA & PENGATURAN SISTEM
+// ============================================================================
+
+model User {
+  id                String    @id @default(cuid())
+  name              String
+  nim               String    @unique
+  className         String
+  email             String    @unique
+  passwordHash      String
+  role              Role      @default(STUDENT)
+  consentAcceptedAt DateTime?
+  fieldNotes        String?   @db.Text
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  assessmentSessions      AssessmentSession[]
+  indicatorMasteries      IndicatorMastery[]
+  chapterProgresses       ChapterProgress[]
+  masteryHistories        MasteryHistory[]
+  fuzzyRecommendationLogs FuzzyRecommendationLog[]
+  updatedSettings         SystemSetting[]
+}
+
+model SystemSetting {
+  id                  Int      @id @default(1)
+  learningPhaseClosed Boolean  @default(false)
+  posttestGlobalOpen  Boolean  @default(false)
+  pretestTimerSec     Int      @default(3600)
+  quizTimerSec        Int      @default(600)
+  formativeTimerSec   Int      @default(600)
+  posttestTimerSec    Int      @default(3600)
+  updatedById         String?
+  updatedBy           User?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedAt           DateTime @updatedAt
+}
+
+// ============================================================================
+// 2. KURIKULUM, MATERI & LATIHAN MANDIRI
+// ============================================================================
+
+model Chapter {
+  id             String @id @default(cuid())
+  number         Int    @unique
+  code           String @unique
+  title          String
+  conceptSummary String @db.Text
+
+  indicators              Indicator[]
+  supportPackages         SupportPackage[]
+  questions               Question[]
+  assessmentSessions      AssessmentSession[]
+  chapterProgresses       ChapterProgress[]
+  masteryHistories        MasteryHistory[]
+  fuzzyRecommendationLogs FuzzyRecommendationLog[]
+}
+
+model Indicator {
+  id          String @id @default(cuid())
+  chapterId   String
+  chapter     Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  code        String @unique
+  orderIndex  Int
+  subchapter  String
+  description String @db.Text
+  rpsMeeting  String
+
+  practiceExercises  PracticeExercise[]
+  questions          Question[]
+  formativeSessions  AssessmentSession[]
+  indicatorMasteries IndicatorMastery[]
+  masteryHistories   MasteryHistory[]
+
+  @@unique([chapterId, orderIndex])
+}
+
+model SupportPackage {
+  id          String      @id @default(cuid())
+  chapterId   String
+  chapter     Chapter     @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  code        String      @unique
+  packageType PackageType
+  contentJson Json
+  updatedAt   DateTime    @updatedAt
+
+  practiceExercises PracticeExercise[]
+
+  @@unique([chapterId, packageType])
+}
+
+model PracticeExercise {
+  id             String         @id @default(cuid())
+  packageId      String
+  supportPackage SupportPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  indicatorId    String
+  indicator      Indicator      @relation(fields: [indicatorId], references: [id], onDelete: Cascade)
+  code           String         @unique
+  orderIndex     Int
+  questionText   String         @db.Text
+  optionsJson    Json
+  correctOption  String
+  explanation    String         @db.Text
+  feedback       String?        @db.Text
+
+  @@unique([packageId, orderIndex])
+}
+
+// ============================================================================
+// 3. BANK SOAL & QUESTION VERSIONING
+// ============================================================================
+
+model Question {
+  id               String           @id @default(cuid())
+  code             String           @unique
+  assessmentType   AssessmentType
+  chapterId        String
+  chapter          Chapter          @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  indicatorId      String
+  indicator        Indicator        @relation(fields: [indicatorId], references: [id], onDelete: Cascade)
+  category         QuestionCategory
+  difficulty       Difficulty
+  referenceTimeSec Int
+  fixedPosition    Int
+  formativePacket  Int?
+  expertStatus     ExpertStatus     @default(LAYAK)
+  currentVersion   String           @default("1.0")
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  versions  QuestionVersion[]
+  responses AssessmentResponse[]
+
+  @@index([assessmentType, chapterId, indicatorId, expertStatus])
+}
+
+model QuestionVersion {
+  id            String   @id @default(cuid())
+  questionId    String
+  question      Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  version       String
+  questionText  String   @db.Text
+  optionsJson   Json
+  correctOption String
+  explanation   String   @db.Text
+  changeNote    String?
+  createdAt     DateTime @default(now())
+
+  responses AssessmentResponse[]
+
+  @@unique([questionId, version])
+}
+
+// ============================================================================
+// 4. SESI ASESMEN & RESPONS PER BUTIR
+// ============================================================================
+
+model AssessmentSession {
+  id                String         @id @default(cuid())
+  userId            String
+  user              User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assessmentType    AssessmentType
+  chapterId         String?
+  chapter           Chapter?       @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  targetIndicatorId String?
+  targetIndicator   Indicator?     @relation(fields: [targetIndicatorId], references: [id], onDelete: SetNull)
+  formativeRound    Int?
+  formativePacket   Int?
+  status            SessionStatus  @default(IN_PROGRESS)
+  startedAt         DateTime       @default(now())
+  expiresAt         DateTime
+  submittedAt       DateTime?
+  score             Float?
+  correctCount      Int?
+  totalQuestions    Int
+
+  responses               AssessmentResponse[]
+  masteryHistories        MasteryHistory[]
+  fuzzyRecommendationLogs FuzzyRecommendationLog[]
+
+  @@index([userId, assessmentType, chapterId, status])
+}
+
+model AssessmentResponse {
+  id                String            @id @default(cuid())
+  sessionId         String
+  session           AssessmentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId        String
+  question          Question          @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  questionVersionId String
+  questionVersion   QuestionVersion   @relation(fields: [questionVersionId], references: [id], onDelete: Restrict)
+  selectedOption    String?
+  isCorrect         Boolean?
+  durationSec       Int               @default(0)
+  openedAt          DateTime?
+  lastUpdatedAt     DateTime          @updatedAt
+
+  @@unique([sessionId, questionId])
+}
+
+// ============================================================================
+// 5. LEARNER MODEL & HISTORI MASTERY
+// ============================================================================
+
+model IndicatorMastery {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  indicatorId  String
+  indicator    Indicator @relation(fields: [indicatorId], references: [id], onDelete: Cascade)
+  masteryValue Float
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([userId, indicatorId])
+}
+
+model ChapterProgress {
+  id                       String        @id @default(cuid())
+  userId                   String
+  user                     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId                String
+  chapter                  Chapter       @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  masteryValue             Float
+  quizCompleted            Boolean       @default(false)
+  formativeRoundsCompleted Int           @default(0)
+  status                   ChapterStatus @default(MENUNGGU)
+  materialConfirmedAt      DateTime?
+  recommendedPackageType   PackageType?
+  updatedAt                DateTime      @updatedAt
+
+  @@unique([userId, chapterId])
+}
+
+model MasteryHistory {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId       String
+  chapter         Chapter           @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  indicatorId     String?
+  indicator       Indicator?        @relation(fields: [indicatorId], references: [id], onDelete: SetNull)
+  sourceSessionId String
+  sourceSession   AssessmentSession @relation(fields: [sourceSessionId], references: [id], onDelete: Cascade)
+  stage           MasteryStage
+  previousValue   Float?
+  newValue        Float
+  createdAt       DateTime          @default(now())
+
+  @@index([userId, chapterId, createdAt])
+}
+
+// ============================================================================
+// 6. KONFIGURASI & AUDIT LOG FUZZY MAMDANI
+// ============================================================================
+
+model FuzzyConfigVersion {
+  id                   String   @id @default(cuid())
+  version              String   @unique
+  isActive             Boolean  @default(false)
+  membershipParamsJson Json
+  rulesJson            Json
+  thresholdsJson       Json
+  emaWeightsJson       Json
+  description          String?  @db.Text
+  createdAt            DateTime @default(now())
+
+  recommendationLogs FuzzyRecommendationLog[]
+}
+
+model FuzzyRecommendationLog {
+  id                 String             @id @default(cuid())
+  userId             String
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId          String
+  chapter            Chapter            @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  sourceSessionId    String
+  sourceSession      AssessmentSession  @relation(fields: [sourceSessionId], references: [id], onDelete: Cascade)
+  configVersionId    String
+  configVersion      FuzzyConfigVersion @relation(fields: [configVersionId], references: [id], onDelete: Restrict)
+  masteryInput       Float
+  tbActual           Float?
+  tbClamped          Float?
+  ceErrorPct         Float?
+  peErrorPct         Float?
+  atBurden           Float
+  eabInput           Float?
+  centroidOutput     Float?
+  recommendedPackage PackageType?
+  status             FuzzyLogStatus
+  traceJson          Json
+  createdAt          DateTime           @default(now())
+
+  @@unique([userId, chapterId])
+}

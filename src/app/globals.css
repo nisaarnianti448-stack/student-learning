@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  /* Palet Utama (DESIGN.md) */
+  --color-navy: #0D1B2A;
+  --color-deep-navy: #1B263B;
+  --color-steel-blue: #3D5A80;
+  --color-teal: #4B6B7C;
+  --color-airy-blue: #98B4C7;
+  --color-sky-blue: #C8D9E6;
+  --color-pale-blue: #D8E6F2;
+  --color-ice-blue: #EAF2F8;
+  --color-beige: #F2EFE7;
+  --color-white: #FFFFFF;
+
+  /* Semantik Fungsional */
+  --color-success-bg: #E8F3EE;
+  --color-success-text: #1F5E46;
+  --color-success-border: #B8DACB;
+
+  --color-warning-bg: #FBF3E4;
+  --color-warning-text: #8A5A14;
+  --color-warning-border: #EBD2A3;
+
+  --color-danger-bg: #FBEAE8;
+  --color-danger-text: #8E2E26;
+  --color-danger-border: #E8BBB5;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --color-navy: var(--color-navy);
+  --color-deep-navy: var(--color-deep-navy);
+  --color-steel-blue: var(--color-steel-blue);
+  --color-teal: var(--color-teal);
+  --color-airy-blue: var(--color-airy-blue);
+  --color-sky-blue: var(--color-sky-blue);
+  --color-pale-blue: var(--color-pale-blue);
+  --color-ice-blue: var(--color-ice-blue);
+  --color-beige: var(--color-beige);
+}
