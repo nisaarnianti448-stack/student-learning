@@ -111,7 +111,6 @@ async function seedAdminAndSettings() {
     create: {
       name: adminName,
       nim: adminNim,
-      className: "ADMIN",
       email: adminEmail,
       passwordHash,
       role: "ADMIN",
@@ -300,6 +299,8 @@ async function seedQuestions(
     return;
   }
 
+  const promoteDraftToLayak = process.env.SEED_PROMOTE_DRAF_TO_LAYAK === "true";
+
   for (const q of questionsData.questions) {
     const chapterId = chapterMap.get(q.chapterCode);
     const indicatorId = indicatorMap.get(q.indicatorCode);
@@ -308,6 +309,9 @@ async function seedQuestions(
         `Kode bab/indikator tidak ditemukan untuk soal ${q.code}: ${q.chapterCode} / ${q.indicatorCode}`
       );
     }
+
+    const effectiveExpertStatus: ExpertStatus =
+      promoteDraftToLayak && q.expertStatus === "DRAF" ? "LAYAK" : q.expertStatus;
 
     const question = await prisma.question.upsert({
       where: { code: q.code },
@@ -320,7 +324,7 @@ async function seedQuestions(
         referenceTimeSec: q.referenceTimeSec,
         fixedPosition: q.fixedPosition,
         formativePacket: q.formativePacket,
-        expertStatus: q.expertStatus,
+        expertStatus: effectiveExpertStatus,
         currentVersion: q.version,
       },
       create: {
@@ -333,7 +337,7 @@ async function seedQuestions(
         referenceTimeSec: q.referenceTimeSec,
         fixedPosition: q.fixedPosition,
         formativePacket: q.formativePacket,
-        expertStatus: q.expertStatus,
+        expertStatus: effectiveExpertStatus,
         currentVersion: q.version,
       },
     });

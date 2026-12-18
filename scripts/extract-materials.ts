@@ -2,17 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * Skrip ekstraksi Materi & 18 Paket Bantuan + 54 Latihan Mandiri dari PDF 40 halaman:
- * `Materi Kompleksitas Algoritma_40 Halaman.pdf` -> `data/materials.json`
+ * Skrip ekstraksi Materi & 18 Paket Bantuan + 54 Latihan Mandiri dari bahan ajar Markdown resmi:
+ * `data/source/materi-kompleksitas-algoritma.md` -> `data/materials.json`
  *
- * Struktur keluaran mengikuti kontrak `SupportPackageContent` pada ARCHITECTURE.md:
- * - 18 SupportPackage (`B1-R`, `B1-N`, `B1-A`, ..., `B6-A`)
- * - 54 PracticeExercise (`B1-R-L1`..`B6-A-L3`)
+ * Sekaligus menyelaraskan `conceptSummary` 6 bab pada `data/chapters-indicators.json`.
  *
  * Cara pakai:
- *   npm run extract:materials -- --input "path/to/Materi Kompleksitas Algoritma_40 Halaman.pdf"
- * Default input:
- *   data/sources/Materi Kompleksitas Algoritma_40 Halaman.pdf
+ *   npm run extract:materials
+ *   npm run extract:materials -- --input "path/to/materi-kompleksitas-algoritma.md"
  */
 
 export interface SupportPackageSection {
@@ -58,9 +55,10 @@ export interface ExtractedSupportPackage {
 
 const DEFAULT_INPUT = path.resolve(
   process.cwd(),
-  "data/sources/Materi Kompleksitas Algoritma_40 Halaman.pdf"
+  "data/source/materi-kompleksitas-algoritma.md"
 );
 const DEFAULT_OUTPUT = path.resolve(process.cwd(), "data/materials.json");
+const CHAPTERS_FILE = path.resolve(process.cwd(), "data/chapters-indicators.json");
 
 function getArgValue(flag: string): string | undefined {
   const idx = process.argv.indexOf(flag);
@@ -68,97 +66,292 @@ function getArgValue(flag: string): string | undefined {
   return undefined;
 }
 
-async function extractPdfText(pdfPath: string): Promise<string[]> {
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const data = new Uint8Array(fs.readFileSync(pdfPath));
-  const loadingTask = pdfjs.getDocument({ data });
-  const doc = await loadingTask.promise;
-
-  const pages: string[] = [];
-  for (let i = 1; i <= doc.numPages; i++) {
-    const page = await doc.getPage(i);
-    const textContent = await page.getTextContent();
-    const lines = textContent.items
-      .map((item) => ("str" in item ? item.str : ""))
-      .join(" ")
-      .replace(/\s+/g, " ")
-      .trim();
-    pages.push(lines);
-  }
-  return pages;
+/**
+ * Normalisasi kode indikator yang terkonversi dari PDF/OCR (`B1-11` -> `B1-I1`)
+ * agar 100% konsisten dengan `B1-I1..B6-I3` pada database & Excel bank soal.
+ */
+function normalizeIndicatorCode(raw: string): string {
+  return raw.replace(/\bB([1-6])-[I1]([1-3])\b/g, "B$1-I$2");
 }
 
-const PACKAGE_META: Array<{ suffix: "R" | "N" | "A"; type: "REMEDIAL" | "REINFORCEMENT" | "ADVANCE"; label: string }> = [
-  { suffix: "R", type: "REMEDIAL", label: "Remedial" },
-  { suffix: "N", type: "REINFORCEMENT", label: "Reinforcement" },
-  { suffix: "A", type: "ADVANCE", label: "Advance" },
-];
+function stripBlockquotePrefix(block: string): string {
+  return block
+    .split("\n")
+    .map((line) => line.replace(/^>\s?/, ""))
+    .join("\n")
+    .trim();
+}
 
-function parsePackagesFromFullText(fullText: string): ExtractedSupportPackage[] {
+function parseExercisesSection(lampiranText: string): Map<string, ExtractedPracticeExercise[]> {
+  const byPackage = new Map<string, ExtractedPracticeExercise[]>();
+
+  // Pisahkan tiap blok paket: ### Bab X — Paket <Nama> (`B#-R`)
+  const pkgHeaderRegex = /^###\s+Bab\s+\d+\s+[—-]\s+Paket\s+\w+\s+\(`(B[1-6]-[RNA])`\)\s*$/gm;
+  const matches = Array.from(lampiranText.matchAll(pkgHeaderRegex));
+
+  for (let i = 0; i < matches.length; i++) {
+    const pkgCode = matches[i][1];
+    const startIdx = matches[i].index! + matches[i][0].length;
+    const endIdx = i + 1 < matches.length ? matches[i + 1].index! : lampiranText.length;
+    const chunk = lampiranText.slice(startIdx, endIdx).trim();
+
+    // Pisahkan bagian soal dan bagian kunci/pembahasan
+    const keyHeaderMatch = chunk.match(/\*\*Kunci dan pembahasan latihan:\*\*/i);
+    const questionsPart = keyHeaderMatch ? chunk.slice(0, keyHeaderMatch.index!).trim() : chunk;
+    const keysPart = keyHeaderMatch
+      ? chunk.slice(keyHeaderMatch.index! + keyHeaderMatch[0].length).trim()
+      : "";
+
+    // Parse 3 latihan (L1, L2, L3)
+    const qRegex =
+      /\*\*(B[1-6]-[RNA]-L([1-3]))\*\*\s*\(indikator\s+(B[1-6]-[I1][1-3])\)\.\s*([\s\S]*?)(?=\*\*B[1-6]-[RNA]-L[1-3]\*\*|$)/g;
+    const qMatches = Array.from(questionsPart.matchAll(qRegex));
+
+    // Parse 3 kunci & pembahasan: `1. **A.** ...`
+    const keyMap = new Map<number, { correctOption: "A" | "B" | "C" | "D"; explanation: string }>();
+    const keyRegex = /^([1-3])\.\s+\*\*([ABCD])\.\*\*\s*(.+)$/gm;
+    for (const km of keysPart.matchAll(keyRegex)) {
+      const idx = parseInt(km[1], 10);
+      const opt = km[2] as "A" | "B" | "C" | "D";
+      const explanation = normalizeIndicatorCode(km[3].trim());
+      keyMap.set(idx, { correctOption: opt, explanation });
+    }
+
+    // Parse umpan balik opsional (khusus paket Remedial)
+    const feedbackByOrder = new Map<number, string>();
+    const fbMatch = keysPart.match(/^>\s*\*\*Umpan balik\s+([^:*]+):\*\*\s*([\s\S]*?)(?=\n---|\n###|$)/m);
+    if (fbMatch) {
+      const targetSpec = fbMatch[1].trim();
+      const fbText = normalizeIndicatorCode(
+        stripBlockquotePrefix(fbMatch[2].replace(/\n---[\s\S]*$/, ""))
+      );
+
+      if (/L1\s+sampai\s+L3/i.test(targetSpec)) {
+        feedbackByOrder.set(1, fbText);
+        feedbackByOrder.set(2, fbText);
+        feedbackByOrder.set(3, fbText);
+      } else {
+        const nums = Array.from(targetSpec.matchAll(/L([1-3])/gi)).map((m) =>
+          parseInt(m[1], 10)
+        );
+        if (nums.length > 0) {
+          for (const n of nums) feedbackByOrder.set(n, fbText);
+        } else {
+          feedbackByOrder.set(1, fbText);
+          feedbackByOrder.set(2, fbText);
+          feedbackByOrder.set(3, fbText);
+        }
+      }
+    }
+
+    const exercises: ExtractedPracticeExercise[] = [];
+
+    for (const qm of qMatches) {
+      const exCode = qm[1];
+      const orderIndex = parseInt(qm[2], 10);
+      const indicatorCode = normalizeIndicatorCode(qm[3]);
+      const body = qm[4].trim();
+
+      // Pisahkan stem soal dari daftar opsi `* A. ...`
+      const firstOptIdx = body.search(/^\*\s+A\.\s+/m);
+      const questionText = normalizeIndicatorCode(
+        (firstOptIdx !== -1 ? body.slice(0, firstOptIdx) : body).trim()
+      );
+      const optsBlock = firstOptIdx !== -1 ? body.slice(firstOptIdx) : "";
+
+      const options: Record<"A" | "B" | "C" | "D", string> = {
+        A: "",
+        B: "",
+        C: "",
+        D: "",
+      };
+      const optRegex = /^\*\s+([ABCD])\.\s+(.+)$/gm;
+      for (const om of optsBlock.matchAll(optRegex)) {
+        options[om[1] as "A" | "B" | "C" | "D"] = normalizeIndicatorCode(om[2].trim());
+      }
+
+      const keyInfo = keyMap.get(orderIndex);
+      if (!keyInfo) {
+        throw new Error(`Kunci latihan tidak ditemukan untuk ${exCode}`);
+      }
+
+      const feedback = feedbackByOrder.get(orderIndex);
+      exercises.push({
+        code: exCode,
+        indicatorCode,
+        orderIndex,
+        questionText,
+        options,
+        correctOption: keyInfo.correctOption,
+        explanation: keyInfo.explanation,
+        ...(feedback ? { feedback } : {}),
+      });
+    }
+
+    exercises.sort((a, b) => a.orderIndex - b.orderIndex);
+    byPackage.set(pkgCode, exercises);
+  }
+
+  return byPackage;
+}
+
+function parseMaterialPackages(
+  mainText: string,
+  exercisesByPkg: Map<string, ExtractedPracticeExercise[]>
+): {
+  packages: ExtractedSupportPackage[];
+  conceptSummaryByChapter: Map<string, string>;
+} {
   const packages: ExtractedSupportPackage[] = [];
+  const conceptSummaryByChapter = new Map<string, string>();
 
-  for (let ch = 1; ch <= 6; ch++) {
-    const chapterCode = `B${ch}`;
-    for (const pkg of PACKAGE_META) {
-      const pkgCode = `${chapterCode}-${pkg.suffix}`;
-      // Cari segmen teks berdasarkan kode paket (mis. B1-R, B1-N, B1-A)
-      const pkgRegex = new RegExp(`${pkgCode}[\\s\\S]*?(?=(?:B[1-6]-[RNA]\\b)|$)`, "i");
-      const match = fullText.match(pkgRegex);
-      const chunk = match ? match[0].trim() : "";
+  // Pisahkan tiap Bab (`## Bab 1: ...` s.d. `## Bab 6: ...`)
+  const babRegex = /^##\s+Bab\s+([1-6]):\s+(.+)$/gm;
+  const babMatches = Array.from(mainText.matchAll(babRegex));
 
-      const sections: SupportPackageSection[] = [1, 2, 3].map((idx) => {
-        const indicatorCode = `${chapterCode}-I${idx}`;
-        const exampleCode = `${pkgCode}-C${idx}`;
-        return {
+  for (let b = 0; b < babMatches.length; b++) {
+    const babNum = parseInt(babMatches[b][1], 10);
+    const chapterCode = `B${babNum}`;
+    const startIdx = babMatches[b].index! + babMatches[b][0].length;
+    const endIdx = b + 1 < babMatches.length ? babMatches[b + 1].index! : mainText.length;
+    const babChunk = mainText.slice(startIdx, endIdx);
+
+    // Ambil Dasar konsep bab
+    const conceptMatch = babChunk.match(
+      /\*\*Dasar konsep:\*\*\s*([\s\S]*?)(?=\n---|\n###\s+Paket)/
+    );
+    const chapterConceptSummary = conceptMatch
+      ? normalizeIndicatorCode(conceptMatch[1].replace(/\\\n/g, "\n\n").trim())
+      : `Dasar konsep Bab ${babNum}.`;
+    conceptSummaryByChapter.set(chapterCode, chapterConceptSummary);
+
+    // Pisahkan 3 Paket (`### Paket Remedial (B#-R)`, `Reinforcement (B#-N)`, `Advance (B#-A)`)
+    const pkgRegex = /^###\s+Paket\s+(Remedial|Reinforcement|Advance)\s+\((B[1-6]-[RNA])\)\s*$/gm;
+    const pkgMatches = Array.from(babChunk.matchAll(pkgRegex));
+
+    for (let p = 0; p < pkgMatches.length; p++) {
+      const typeLabel = pkgMatches[p][1].toUpperCase() as
+        | "REMEDIAL"
+        | "REINFORCEMENT"
+        | "ADVANCE";
+      const pkgCode = pkgMatches[p][2];
+      const pStart = pkgMatches[p].index! + pkgMatches[p][0].length;
+      const pEnd = p + 1 < pkgMatches.length ? pkgMatches[p + 1].index! : babChunk.length;
+      const pkgChunk = babChunk.slice(pStart, pEnd).replace(/\n---\s*$/, "").trim();
+
+      // Pisahkan kotak penekanan + Sumber di akhir paket (blockquote terakhir yang memuat `*Sumber:`)
+      const takeawayRegex =
+        /\n(>\s*\*\*([^:*]+):\*\*[\s\S]*?\*Sumber:\s*([^\n*]+)\*\s*)$/;
+      const takeawayMatch = pkgChunk.match(takeawayRegex);
+
+      let sectionsRaw = pkgChunk;
+      let keyTakeawayTitle = `Catatan Penekanan ${pkgCode}`;
+      let keyTakeawayMarkdown = "";
+      let referenceNote = "";
+
+      if (takeawayMatch) {
+        sectionsRaw = pkgChunk.slice(0, takeawayMatch.index!).trim();
+        keyTakeawayTitle = takeawayMatch[2].trim();
+        referenceNote = `Sumber: ${takeawayMatch[3].trim()}`;
+        const fullTakeaway = stripBlockquotePrefix(takeawayMatch[1]);
+        keyTakeawayMarkdown = normalizeIndicatorCode(
+          fullTakeaway
+            .replace(/^\*\*[^:*]+:\*\*\s*/, "")
+            .replace(/\\?\n\*Sumber:[\s\S]*$/, "")
+            .trim()
+        );
+      }
+
+      // Pisahkan 3 seksi indikator (`#### B#-11 <Judul>`)
+      const secRegex = /^####\s+(B[1-6]-[I1][1-3])\s+(.+)$/gm;
+      const secMatches = Array.from(sectionsRaw.matchAll(secRegex));
+      const sections: SupportPackageSection[] = [];
+
+      for (let s = 0; s < secMatches.length; s++) {
+        const indicatorCode = normalizeIndicatorCode(secMatches[s][1]);
+        const title = secMatches[s][2].trim();
+        const sStart = secMatches[s].index! + secMatches[s][0].length;
+        const sEnd = s + 1 < secMatches.length ? secMatches[s + 1].index! : sectionsRaw.length;
+        let secBody = sectionsRaw.slice(sStart, sEnd).trim();
+
+        // Ekstrak blok pseudocode (```text ... ```) jika ada
+        let pseudocode: string | undefined;
+        const codeMatch = secBody.match(/```(?:text)?\r?\n([\s\S]*?)```/);
+        if (codeMatch) {
+          pseudocode = codeMatch[1].trimEnd();
+          secBody = (
+            secBody.slice(0, codeMatch.index!) +
+            secBody.slice(codeMatch.index! + codeMatch[0].length)
+          ).trim();
+        }
+
+        // Ekstrak Contoh bertahap (`> **Contoh B#-R-C1.** ...`, termasuk tabel/display math di dalamnya)
+        const exampleStartMatch = secBody.match(
+          /^>\s*\*\*Contoh\s+(B[1-6]-[RNA]-C[1-3])\.\*\*/m
+        );
+        let explanationMarkdown = "";
+        let exampleCode = `${pkgCode}-C${s + 1}`;
+        let exampleMarkdown = "";
+
+        if (exampleStartMatch) {
+          exampleCode = exampleStartMatch[1];
+          explanationMarkdown = normalizeIndicatorCode(
+            secBody.slice(0, exampleStartMatch.index!).trim()
+          );
+          const rawExample = secBody
+            .slice(exampleStartMatch.index!)
+            .replace(/^>\s*\*\*Contoh\s+B[1-6]-[RNA]-C[1-3]\.\*\*\s*/, "");
+
+          // Hilangkan prefix blockquote `> ` tiap baris agar tabel Markdown & KaTeX tampil penuh
+          exampleMarkdown = normalizeIndicatorCode(stripBlockquotePrefix(rawExample));
+        } else {
+          explanationMarkdown = normalizeIndicatorCode(secBody);
+        }
+
+        sections.push({
           indicatorCode,
-          title: `Indikator ${indicatorCode}`,
-          explanationMarkdown: chunk
-            ? `Materi paket **${pkg.label}** untuk indikator \`${indicatorCode}\`.\n\n${chunk.slice(0, 600)}`
-            : `Penjelasan materi paket **${pkg.label}** untuk indikator \`${indicatorCode}\`.`,
+          title,
+          explanationMarkdown,
+          ...(pseudocode ? { pseudocode } : {}),
           exampleCode,
-          exampleMarkdown: `Contoh pengerjaan bertahap \`${exampleCode}\` untuk indikator \`${indicatorCode}\`.`,
-        };
-      });
+          exampleMarkdown,
+        });
+      }
 
-      const practiceExercises: ExtractedPracticeExercise[] = [1, 2, 3].map((idx) => {
-        const indicatorCode = `${chapterCode}-I${idx}`;
-        return {
-          code: `${pkgCode}-L${idx}`,
-          indicatorCode,
-          orderIndex: idx,
-          questionText: `Latihan mandiri ${pkgCode}-L${idx} (${indicatorCode}) — lengkapi atau tinjau hasil ekstraksi PDF.`,
-          options: {
-            A: "Opsi A",
-            B: "Opsi B",
-            C: "Opsi C",
-            D: "Opsi D",
-          },
-          correctOption: "A",
-          explanation: `Pembahasan latihan ${pkgCode}-L${idx}.`,
-          feedback:
-            pkg.type === "REMEDIAL"
-              ? "Tinjau kembali definisi dasar dan langkah contoh bertahap sebelum melanjutkan ke kuis."
-              : undefined,
-        };
-      });
+      const practiceExercises = exercisesByPkg.get(pkgCode) ?? [];
 
       packages.push({
         code: pkgCode,
         chapterCode,
-        packageType: pkg.type,
+        packageType: typeLabel,
         content: {
-          conceptSummary: `Ringkasan konsep dasar Bab ${ch} — Paket ${pkg.label} (\`${pkgCode}\`).`,
+          conceptSummary: chapterConceptSummary,
           sections,
-          keyTakeawayTitle: `Catatan Penekanan ${pkgCode}`,
-          keyTakeawayMarkdown: `Pastikan Anda memahami ketiga indikator (\`${chapterCode}-I1\`, \`${chapterCode}-I2\`, \`${chapterCode}-I3\`) sebelum memulai Kuis Bab ${ch}.`,
-          referenceNote: "Sumber: Bahan Ajar Kompleksitas Algoritma (40 Halaman) & RPS Teknik Informatika UIN Malang.",
+          keyTakeawayTitle,
+          keyTakeawayMarkdown,
+          referenceNote,
         },
         practiceExercises,
       });
     }
   }
 
-  return packages;
+  return { packages, conceptSummaryByChapter };
+}
+
+function updateChapterConceptSummaries(conceptSummaryByChapter: Map<string, string>) {
+  if (!fs.existsSync(CHAPTERS_FILE)) return;
+  const raw = JSON.parse(fs.readFileSync(CHAPTERS_FILE, "utf-8")) as {
+    chapters: Array<{ code: string; conceptSummary: string; [k: string]: unknown }>;
+  };
+
+  for (const ch of raw.chapters) {
+    const summary = conceptSummaryByChapter.get(ch.code);
+    if (summary) ch.conceptSummary = summary;
+  }
+
+  fs.writeFileSync(CHAPTERS_FILE, JSON.stringify(raw, null, 2), "utf-8");
+  console.log(`[extract-materials] Menyelaraskan Dasar Konsep 6 bab -> ${CHAPTERS_FILE}`);
 }
 
 async function main() {
@@ -166,35 +359,44 @@ async function main() {
   const outputPath = path.resolve(getArgValue("--output") ?? DEFAULT_OUTPUT);
 
   if (!fs.existsSync(inputPath)) {
-    console.error(`[extract-materials] File sumber PDF tidak ditemukan di:\n  ${inputPath}`);
-    console.error(
-      `Letakkan file PDF di "data/sources/Materi Kompleksitas Algoritma_40 Halaman.pdf" atau jalankan:\n` +
-        `  npm run extract:materials -- --input "C:\\path\\to\\file.pdf"`
-    );
+    console.error(`[extract-materials] File sumber materi tidak ditemukan di:\n  ${inputPath}`);
     process.exit(1);
   }
 
-  const pages = await extractPdfText(inputPath);
-  const fullText = pages.join("\n\n--- PAGE BREAK ---\n\n");
+  const rawMarkdown = fs.readFileSync(inputPath, "utf-8").replace(/\r\n/g, "\n");
 
-  // Simpan dump teks mentah per halaman agar mudah diperiksa/disempurnakan bila format PDF bervariasi
-  const rawDumpPath = path.resolve(process.cwd(), "data/materials-raw-pages.json");
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(
-    rawDumpPath,
-    JSON.stringify({ extractedAt: new Date().toISOString(), totalPages: pages.length, pages }, null, 2),
-    "utf-8"
+  const lampiranIdx = rawMarkdown.search(/^##\s+Lampiran A:/m);
+  const rujukanIdx = rawMarkdown.search(/^##\s+Rujukan konsep materi/m);
+
+  if (lampiranIdx === -1) {
+    throw new Error('Bagian "## Lampiran A:" tidak ditemukan pada file Markdown.');
+  }
+
+  const mainText = rawMarkdown.slice(0, lampiranIdx);
+  const lampiranText = rawMarkdown.slice(
+    lampiranIdx,
+    rujukanIdx !== -1 ? rujukanIdx : rawMarkdown.length
   );
 
-  const packages = parsePackagesFromFullText(fullText);
+  const exercisesByPkg = parseExercisesSection(lampiranText);
+  const { packages, conceptSummaryByChapter } = parseMaterialPackages(
+    mainText,
+    exercisesByPkg
+  );
+
+  updateChapterConceptSummaries(conceptSummaryByChapter);
+
+  const exerciseCount = packages.reduce((sum, p) => sum + p.practiceExercises.length, 0);
+
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(
     outputPath,
     JSON.stringify(
       {
+        sourceFile: path.basename(inputPath),
         extractedAt: new Date().toISOString(),
-        totalPages: pages.length,
         packageCount: packages.length,
-        exerciseCount: packages.reduce((sum, p) => sum + p.practiceExercises.length, 0),
+        exerciseCount,
         packages,
       },
       null,
@@ -204,10 +406,8 @@ async function main() {
   );
 
   console.log(
-    `[extract-materials] Selesai membaca ${pages.length} halaman -> ${packages.length} paket & ` +
-      `${packages.reduce((sum, p) => sum + p.practiceExercises.length, 0)} latihan -> ${outputPath}`
+    `[extract-materials] Berhasil mengekstrak ${packages.length} paket bantuan & ${exerciseCount} latihan mandiri -> ${outputPath}`
   );
-  console.log(`[extract-materials] Dump teks mentah tersimpan di: ${rawDumpPath}`);
 }
 
 main().catch((err) => {

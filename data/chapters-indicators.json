@@ -4,28 +4,28 @@
       "number": 1,
       "code": "B1",
       "title": "Dasar Analisis Kompleksitas Algoritma",
-      "conceptSummary": "Pengantar efisiensi algoritma, identifikasi ukuran masukan, operasi dasar, serta analisis kasus terbaik, rata-rata, dan terburuk.",
+      "conceptSummary": "analisis menghubungkan ukuran masukan dengan banyaknya pekerjaan algoritma. Pilihan operasi dan kasus masukan memengaruhi fungsi biaya. Pengukuran detik perlu memperhatikan perangkat dan kondisi eksekusi, sedangkan model operasi membantu membandingkan algoritma dengan ukuran yang sama.\n\n**Bacaan konsep:** R1 dan R6.",
       "indicators": [
         {
           "code": "B1-I1",
           "orderIndex": 1,
-          "subchapter": "Konsep Efisiensi dan Ukuran Masukan",
-          "description": "Menjelaskan konsep efisiensi waktu dan ruang serta menentukan ukuran masukan (n) pada suatu algoritma.",
-          "rpsMeeting": "Pertemuan 1–2"
+          "subchapter": "Pengertian dan efisiensi algoritma",
+          "description": "Menentukan ukuran masukan dan menjelaskan dasar perbandingan efisiensi algoritma.",
+          "rpsMeeting": "1–2"
         },
         {
           "code": "B1-I2",
           "orderIndex": 2,
-          "subchapter": "Operasi Dasar dan Model Perhitungan",
-          "description": "Mengidentifikasi operasi dasar (basic operation) dan menyusun fungsi jumlah eksekusi T(n) secara sistematis.",
-          "rpsMeeting": "Pertemuan 2"
+          "subchapter": "Model perhitungan dan operasi dasar",
+          "description": "Menentukan operasi dasar dan menghitung frekuensinya pada model biaya yang diberikan.",
+          "rpsMeeting": "1–2"
         },
         {
           "code": "B1-I3",
           "orderIndex": 3,
-          "subchapter": "Best-Case, Average-Case, dan Worst-Case",
-          "description": "Membedakan dan menentukan efisiensi kasus terbaik, rata-rata, dan terburuk pada berbagai skenario masukan.",
-          "rpsMeeting": "Pertemuan 3"
+          "subchapter": "Kasus kinerja algoritma",
+          "description": "Membedakan best case, average case, dan worst case berdasarkan biaya pada masukan berukuran sama.",
+          "rpsMeeting": "1–2"
         }
       ]
     },
@@ -33,28 +33,28 @@
       "number": 2,
       "code": "B2",
       "title": "Pertumbuhan Fungsi dan Notasi Asimtotik",
-      "conceptSummary": "Perbandingan laju pertumbuhan fungsi matematika serta definisi formal dan penerapan notasi Big-O, Big-Omega, dan Big-Theta.",
+      "conceptSummary": "notasi asimtotik membahas pertumbuhan ketika $n$ membesar. Untuk fungsi biaya tak negatif, $O$ memberi batas atas sampai faktor konstan; $\\Omega$ memberi batas bawah; $\\Theta$ memberi kedua batas dengan kelas fungsi yang sama. Analisis kasus dan jenis batas adalah dua hal berbeda.\n\n**Bacaan konsep:** R3, R4, dan R5.",
       "indicators": [
         {
           "code": "B2-I1",
           "orderIndex": 1,
-          "subchapter": "Orde Pertumbuhan Fungsi",
-          "description": "Membandingkan dan mengurutkan laju pertumbuhan fungsi (konstan, logaritmik, linear, kuadratik, polinomial, eksponensial).",
-          "rpsMeeting": "Pertemuan 4"
+          "subchapter": "Batas asimtotik",
+          "description": "Menafsirkan Big-O, Big-Ω, dan Big-Θ sebagai batas pertumbuhan fungsi.",
+          "rpsMeeting": "3–4"
         },
         {
           "code": "B2-I2",
           "orderIndex": 2,
-          "subchapter": "Notasi Big-O, Big-Omega, dan Big-Theta",
-          "description": "Menentukan batas atas (O), batas bawah (Ω), dan batas ketat (Θ) suatu fungsi kompleksitas.",
-          "rpsMeeting": "Pertemuan 4–5"
+          "subchapter": "Hierarki pertumbuhan fungsi",
+          "description": "Membedakan dan membandingkan laju pertumbuhan konstan, logaritmik, linear, kuadratik, dan eksponensial.",
+          "rpsMeeting": "3–4"
         },
         {
           "code": "B2-I3",
           "orderIndex": 3,
-          "subchapter": "Sifat dan Pembuktian Asimtotik",
-          "description": "Menerapkan sifat penjumlahan, perkalian, dan limit untuk menyederhanakan serta membuktikan kelas asimtotik.",
-          "rpsMeeting": "Pertemuan 5"
+          "subchapter": "Kelas kompleksitas fungsi biaya",
+          "description": "Menentukan kelas pertumbuhan ketat suatu fungsi biaya dari komponen yang dominan.",
+          "rpsMeeting": "3–4"
         }
       ]
     },
@@ -62,28 +62,28 @@
       "number": 3,
       "code": "B3",
       "title": "Analisis Algoritma Iteratif",
-      "conceptSummary": "Langkah sistematis menganalisis algoritma non-rekursif (iteratif) menggunakan notasi sigma, kalang tunggal, dan kalang bersarang.",
+      "conceptSummary": "biaya percabangan mengikuti jalur yang dijalankan. Untuk perulangan, tulis banyak iterasi dan pekerjaan setiap iterasi. Batas yang bergantung pada indeks luar perlu dijumlahkan sesuai nilainya.\n\n**Bacaan konsep:** R1 dan R6; contoh dan penurunan berikut memakai model operasi yang dinyatakan.",
       "indicators": [
         {
           "code": "B3-I1",
           "orderIndex": 1,
-          "subchapter": "Perumusan Notasi Sigma pada Kalang Tunggal",
-          "description": "Menyusun dan menghitung bentuk sumasi (notasi sigma) untuk perulangan tunggal dengan batas linear maupun logaritmik.",
-          "rpsMeeting": "Pertemuan 6"
+          "subchapter": "Percabangan",
+          "description": "Menentukan jalur yang dieksekusi dan menghitung biaya operasi pada struktur percabangan.",
+          "rpsMeeting": "4–5"
         },
         {
           "code": "B3-I2",
           "orderIndex": 2,
-          "subchapter": "Analisis Kalang Bersarang Independen dan Dependen",
-          "description": "Menghitung jumlah eksekusi operasi dasar pada kalang bersarang dengan batas bebas maupun bergantung variabel luar.",
-          "rpsMeeting": "Pertemuan 6–7"
+          "subchapter": "Perulangan tunggal",
+          "description": "Menghitung jumlah iterasi atau operasi serta menentukan kompleksitas perulangan tunggal.",
+          "rpsMeeting": "4–5"
         },
         {
           "code": "B3-I3",
           "orderIndex": 3,
-          "subchapter": "Interpretasi Kelas Efisiensi Algoritma Iteratif",
-          "description": "Menyimpulkan kelas kompleksitas waktu asimtotik dari hasil ekspansi sumasi algoritma iteratif.",
-          "rpsMeeting": "Pertemuan 7"
+          "subchapter": "Perulangan bersarang",
+          "description": "Menghitung jumlah operasi serta menentukan kompleksitas perulangan bersarang dari batas iterasinya.",
+          "rpsMeeting": "4–5"
         }
       ]
     },
@@ -91,28 +91,28 @@
       "number": 4,
       "code": "B4",
       "title": "Analisis Algoritma Rekursif",
-      "conceptSummary": "Pemodelan fungsi waktu algoritma rekursif dalam bentuk relasi rekurensi serta penyelesaiannya dengan substitusi mundur dan Teorema Master.",
+      "conceptSummary": "rekursi menyelesaikan masalah melalui pemanggilan dengan ukuran lebih kecil sampai mencapai kasus dasar. Relasi rekurensi menjumlahkan biaya pemanggilan rekursif dan pekerjaan lokal. Banyak hasil yang dikembalikan, banyak pemanggilan, dan banyak operasi aritmetika perlu dibedakan.\n\n**Bacaan konsep:** R7 dan R8.",
       "indicators": [
         {
           "code": "B4-I1",
           "orderIndex": 1,
-          "subchapter": "Penyusunan Relasi Rekurensi",
-          "description": "Merumuskan relasi rekurensi beserta kondisi basis (base case) dari pseudocode algoritma rekursif.",
-          "rpsMeeting": "Pertemuan 9"
+          "subchapter": "Kasus dasar dan alur pemanggilan",
+          "description": "Mengidentifikasi kasus dasar dan menelusuri alur pemanggilan pada rekursi sederhana.",
+          "rpsMeeting": "6"
         },
         {
           "code": "B4-I2",
           "orderIndex": 2,
-          "subchapter": "Metode Substitusi Mundur dan Pohon Rekursi",
-          "description": "Menyelesaikan relasi rekurensi menjadi bentuk tertutup menggunakan substitusi mundur atau pohon rekursi.",
-          "rpsMeeting": "Pertemuan 9–10"
+          "subchapter": "Relasi rekurensi sederhana",
+          "description": "Menyusun atau menafsirkan relasi rekurensi yang sesuai dengan satu langkah rekursi dan kasus dasarnya.",
+          "rpsMeeting": "6"
         },
         {
           "code": "B4-I3",
           "orderIndex": 3,
-          "subchapter": "Penerapan Teorema Master",
-          "description": "Menentukan kelas kompleksitas algoritma divide-and-conquer menggunakan tiga kasus Teorema Master.",
-          "rpsMeeting": "Pertemuan 10"
+          "subchapter": "Pohon rekursi dan biaya total",
+          "description": "Menghitung jumlah pemanggilan atau biaya total dengan menelusuri pohon rekursi sederhana.",
+          "rpsMeeting": "6"
         }
       ]
     },
@@ -120,28 +120,28 @@
       "number": 5,
       "code": "B5",
       "title": "Kompleksitas Pencarian Linear",
-      "conceptSummary": "Analisis mendalam algoritma pencarian sekuensial (Linear Search) pada data terurut maupun tidak terurut, termasuk analisis kasus rata-rata.",
+      "conceptSummary": "pencarian linear memeriksa elemen satu per satu sampai menemukan kecocokan pertama atau sampai daftar habis. Biaya utama yang dihitung pada bab ini adalah perbandingan kunci pencarian dengan elemen. Rata-rata bergantung pada peluang posisi dan peluang target tidak ada.\n\n**Bacaan konsep:** R9; kaitan kasus dan pertumbuhan dibahas pada R1.",
       "indicators": [
         {
           "code": "B5-I1",
           "orderIndex": 1,
-          "subchapter": "Mekanisme dan Operasi Dasar Linear Search",
-          "description": "Mengidentifikasi proses iterasi, operasi perbandingan, dan kondisi berhenti pada pencarian linear.",
-          "rpsMeeting": "Pertemuan 11"
+          "subchapter": "Penelusuran pencarian linear",
+          "description": "Menelusuri pencarian linear dan menghitung jumlah perbandingan pada masukan tertentu.",
+          "rpsMeeting": "2 · latihan"
         },
         {
           "code": "B5-I2",
           "orderIndex": 2,
-          "subchapter": "Analisis Best-Case dan Worst-Case Linear Search",
-          "description": "Menentukan jumlah perbandingan dan kelas kompleksitas kasus terbaik serta kasus terburuk pada pencarian linear.",
-          "rpsMeeting": "Pertemuan 11–12"
+          "subchapter": "Kasus terbaik dan terburuk",
+          "description": "Menentukan kondisi, jumlah perbandingan, atau kompleksitas kasus terbaik dan terburuk pencarian linear.",
+          "rpsMeeting": "2 · latihan"
         },
         {
           "code": "B5-I3",
           "orderIndex": 3,
-          "subchapter": "Analisis Average-Case dan Variasi Pencarian Linear",
-          "description": "Menghitung ekspektasi jumlah perbandingan pada kasus rata-rata dengan probabilitas keberhasilan pencarian.",
-          "rpsMeeting": "Pertemuan 12"
+          "subchapter": "Kasus rata-rata",
+          "description": "Menghitung atau menafsirkan rata-rata jumlah perbandingan pencarian linear dengan asumsi peluang yang dinyatakan.",
+          "rpsMeeting": "2 · latihan"
         }
       ]
     },
@@ -149,28 +149,28 @@
       "number": 6,
       "code": "B6",
       "title": "Kompleksitas Algoritma Pengurutan",
-      "conceptSummary": "Analisis kompleksitas waktu dan karakteristik algoritma pengurutan dasar (Selection, Bubble, Insertion Sort) serta pengurutan lanjutan (Merge, Quick Sort).",
+      "conceptSummary": "Bubble Sort membandingkan elemen bersebelahan; setelah satu lintasan penuh, satu elemen terbesar pada bagian aktif mencapai ujungnya. Merge Sort membagi daftar, mengurutkan bagian, lalu menggabungkannya.\n\n**Bacaan konsep:** R10, R11, dan R12. Pada bab ini Bubble Sort memakai batas yang menyusut tanpa penghentian dini. Hitungan tingkat Merge Sort memakai $n$ pangkat dua.",
       "indicators": [
         {
           "code": "B6-I1",
           "orderIndex": 1,
-          "subchapter": "Kompleksitas Pengurutan Dasar (O(n²))",
-          "description": "Menganalisis jumlah perbandingan dan pertukaran pada Bubble Sort, Selection Sort, dan Insertion Sort.",
-          "rpsMeeting": "Pertemuan 13"
+          "subchapter": "Analisis Bubble Sort",
+          "description": "Menghitung jumlah perbandingan dan menafsirkan kompleksitas Bubble Sort berdasarkan batas perulangannya.",
+          "rpsMeeting": "5 dan 10"
         },
         {
           "code": "B6-I2",
           "orderIndex": 2,
-          "subchapter": "Kompleksitas Pengurutan Divide-and-Conquer",
-          "description": "Menganalisis relasi rekurensi dan kompleksitas waktu Merge Sort serta Quick Sort pada kasus terbaik, rata-rata, dan terburuk.",
-          "rpsMeeting": "Pertemuan 14"
+          "subchapter": "Analisis Merge Sort",
+          "description": "Menentukan jumlah tingkat pembagian dan biaya penggabungan per tingkat pada Merge Sort.",
+          "rpsMeeting": "5 dan 10"
         },
         {
           "code": "B6-I3",
           "orderIndex": 3,
-          "subchapter": "Perbandingan dan Pemilihan Algoritma Pengurutan",
-          "description": "Membandingkan efisiensi waktu, ruang, kestabilan, dan kesesuaian algoritma pengurutan untuk karakteristik masukan tertentu.",
-          "rpsMeeting": "Pertemuan 15"
+          "subchapter": "Perbandingan Bubble Sort dan Merge Sort",
+          "description": "Membandingkan pertumbuhan biaya Bubble Sort dan Merge Sort berdasarkan model analisis yang diberikan.",
+          "rpsMeeting": "5 dan 10"
         }
       ]
     }

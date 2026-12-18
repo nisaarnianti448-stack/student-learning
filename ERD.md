@@ -48,7 +48,6 @@ erDiagram
         string id PK "CUID/UUID"
         string name
         string nim UK
-        string className "Kelas A / Kelas B"
         string email UK
         string passwordHash
         Role role "STUDENT | ADMIN"

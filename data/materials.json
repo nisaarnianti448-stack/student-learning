@@ -1,0 +1,1433 @@
+{
+  "sourceFile": "materi-kompleksitas-algoritma.md",
+  "extractedAt": "2026-12-18T15:17:22.572Z",
+  "packageCount": 18,
+  "exerciseCount": 54,
+  "packages": [
+    {
+      "code": "B1-R",
+      "chapterCode": "B1",
+      "packageType": "REMEDIAL",
+      "content": {
+        "conceptSummary": "analisis menghubungkan ukuran masukan dengan banyaknya pekerjaan algoritma. Pilihan operasi dan kasus masukan memengaruhi fungsi biaya. Pengukuran detik perlu memperhatikan perangkat dan kondisi eksekusi, sedangkan model operasi membantu membandingkan algoritma dengan ukuran yang sama.\n\n**Bacaan konsep:** R1 dan R6.",
+        "sections": [
+          {
+            "indicatorCode": "B1-I1",
+            "title": "Ukuran masukan dan perbandingan yang setara",
+            "explanationMarkdown": "Ukuran masukan menjawab pertanyaan berapa banyak data yang diproses. Untuk daftar nilai, $n$ adalah jumlah nilai, bukan nilai tertinggi di dalam daftar. Saat membandingkan dua algoritma, gunakan tugas, ukuran masukan, dan operasi yang sama.",
+            "exampleCode": "B1-R-C1",
+            "exampleMarkdown": "Sebuah daftar memuat 13 nilai. Algoritma $P$ memakai $3n + 2$ penjumlahan dan $Q$ memakai $5n$ penjumlahan. Masukkan $n = 13$; $P$ memakai 41 dan $Q$ memakai 65 penjumlahan. $P$ menggunakan 24 penjumlahan lebih sedikit. Hasil ini membandingkan model operasi pada ukuran tersebut; belum menyatakan waktu dalam detik."
+          },
+          {
+            "indicatorCode": "B1-I2",
+            "title": "Memilih operasi dasar",
+            "explanationMarkdown": "Jika tujuan pemeriksaan adalah menghitung nilai yang memenuhi syarat, satu perbandingan nilai dengan batas dapat dijadikan operasi dasar. Hitung berapa kali perbandingan itu dijalankan. Jangan mengubah operasi yang dihitung di tengah penyelesaian.",
+            "pseudocode": "untuk i = 1 sampai n:\n    jika nilai[i] >= 60:\n        jumlah = jumlah + 1",
+            "exampleCode": "B1-R-C2",
+            "exampleMarkdown": "Untuk $n = 7$, perbandingan `nilai[i] >= 60` terjadi 7 kali meskipun hanya 3 nilai memenuhi syarat. Penambahan `jumlah` terjadi 3 kali. Kedua hitungan berbeda karena mengukur operasi yang berbeda."
+          },
+          {
+            "indicatorCode": "B1-I3",
+            "title": "Kasus terbaik, rata-rata, dan terburuk",
+            "explanationMarkdown": "Bandingkan beberapa masukan yang ukurannya sama. Kasus terbaik memiliki biaya paling kecil, kasus terburuk paling besar, dan rata-rata memerlukan informasi peluang setiap kejadian.",
+            "exampleCode": "B1-R-C3",
+            "exampleMarkdown": "Tiga kejadian berukuran sama memiliki biaya 2, 5, dan 8 perbandingan dengan peluang masing-masing $1/3$. Biaya terbaik 2, terburuk 8, dan rata-rata $(2 + 5 + 8)/3 = 5$. Nilai rata-rata bukan selalu titik tengah; hasil itu bergantung pada peluang yang diberikan."
+          }
+        ],
+        "keyTakeawayTitle": "Model operasi vs. detik",
+        "keyTakeawayMarkdown": "Tentukan $n$ dan operasi yang diukur sebelum membandingkan. Uji waktu pada perangkat yang sama dapat melengkapi hitungan operasi.",
+        "referenceNote": "Sumber: Presentation 01 hlm. 5-8; Presentation 02 slide 2-6, 10"
+      },
+      "practiceExercises": [
+        {
+          "code": "B1-R-L1",
+          "indicatorCode": "B1-I1",
+          "orderIndex": 1,
+          "questionText": "Sebuah program mencari maksimum dari 17 nilai. Nilai terbesarnya 94. Berapakah ukuran masukan $n$?",
+          "options": {
+            "A": "17",
+            "B": "94",
+            "C": "111",
+            "D": "77"
+          },
+          "correctOption": "A",
+          "explanation": "Ukuran daftar adalah banyak elemennya, yaitu 17; besar nilai elemen tidak menentukan $n$."
+        },
+        {
+          "code": "B1-R-L2",
+          "indicatorCode": "B1-I2",
+          "orderIndex": 2,
+          "questionText": "Sebanyak 9 elemen diperiksa satu kali dengan operasi $A[i] > 0$. Jika 4 elemen positif, berapa kali perbandingan itu dilakukan?",
+          "options": {
+            "A": "4",
+            "B": "5",
+            "C": "9",
+            "D": "13"
+          },
+          "correctOption": "C",
+          "explanation": "Setiap elemen dibandingkan satu kali, sehingga ada 9 perbandingan. Angka 4 hanya menunjukkan banyak hasil perbandingan yang benar.",
+          "feedback": "Buat dua pencacah: sembilan pengujian $A[i] > 0$ dan empat hasil benar. Pada model operasi yang menilai perbandingan, setiap pengujian dihitung satu kali."
+        },
+        {
+          "code": "B1-R-L3",
+          "indicatorCode": "B1-I3",
+          "orderIndex": 3,
+          "questionText": "Biaya 3, 6, dan 12 memiliki peluang sama. Biaya rata-ratanya adalah ...",
+          "options": {
+            "A": "6",
+            "B": "7",
+            "C": "9",
+            "D": "12"
+          },
+          "correctOption": "B",
+          "explanation": "Jumlah biaya 21 dibagi tiga kejadian menghasilkan 7. Petunjuk: tulis terlebih dahulu biaya dan peluang sebelum menghitung."
+        }
+      ]
+    },
+    {
+      "code": "B1-N",
+      "chapterCode": "B1",
+      "packageType": "REINFORCEMENT",
+      "content": {
+        "conceptSummary": "analisis menghubungkan ukuran masukan dengan banyaknya pekerjaan algoritma. Pilihan operasi dan kasus masukan memengaruhi fungsi biaya. Pengukuran detik perlu memperhatikan perangkat dan kondisi eksekusi, sedangkan model operasi membantu membandingkan algoritma dengan ukuran yang sama.\n\n**Bacaan konsep:** R1 dan R6.",
+        "sections": [
+          {
+            "indicatorCode": "B1-I1",
+            "title": "Membandingkan fungsi biaya",
+            "explanationMarkdown": "Perbandingan pada satu nilai $n$ dapat berbeda dari perbandingan pada nilai lain. Tetapkan ukuran yang sedang dibahas, lalu substitusikan ke kedua fungsi. Kesimpulan tentang ukuran besar memerlukan pembahasan pertumbuhan pada Bab 2.",
+            "exampleCode": "B1-N-C1",
+            "exampleMarkdown": "Dua metode pada $n = 11$ memiliki biaya $P(n) = 2n + 15$ dan $Q(n) = 4n + 1$. $P(11) = 37$ dan $Q(11) = 45$, sehingga selisihnya 8 operasi. Ketika $n = 3$, $P(3) = 21$ dan $Q(3) = 13$, urutannya berubah. Konstanta dapat berpengaruh pada masukan kecil."
+          },
+          {
+            "indicatorCode": "B1-I2",
+            "title": "Menggabungkan tahapan",
+            "explanationMarkdown": "Hitung biaya setiap tahap menurut operasi yang diminta, kemudian jumlahkan. Tahapan berurutan tidak dikalikan. Perhatikan apakah tahap lanjutan memproses seluruh data atau hanya data yang lolos.",
+            "exampleCode": "B1-N-C2",
+            "exampleMarkdown": "Sebanyak 15 berkas diperiksa sekali. Dari jumlah itu, 6 berkas lolos dan masing-masing mendapat 2 pemeriksaan tambahan. Total perbandingan adalah $15 + 2 \\times 6 = 27$. Angka $15 \\times 6$ tidak menggambarkan alur dua tahap tersebut."
+          },
+          {
+            "indicatorCode": "B1-I3",
+            "title": "Rata-rata berbobot",
+            "explanationMarkdown": "Jika kejadian tidak sama mungkin, kalikan setiap biaya dengan peluangnya. Pastikan seluruh peluang berjumlah 1.",
+            "exampleCode": "B1-N-C3",
+            "exampleMarkdown": "Biaya 2, 6, dan 10 memiliki peluang 0,5; 0,3; dan 0,2. Rata-ratanya $2(0,5) + 6(0,3) + 10(0,2) = 4,8$. Biaya terbaik tetap 2 dan terburuk tetap 10 karena keduanya mungkin terjadi. Membagi 18 dengan 3 akan mengabaikan distribusi peluang."
+          }
+        ],
+        "keyTakeawayTitle": "Model operasi vs. detik",
+        "keyTakeawayMarkdown": "Periksa apakah kedua metode memakai data, pekerjaan, dan satuan biaya yang sama. Pada fungsi pencari maksimum, pilih jumlah elemen dan jumlah perbandingan nilai.",
+        "referenceNote": "Sumber: Presentation 01 hlm. 5-8; Presentation 02 slide 2-6, 10"
+      },
+      "practiceExercises": [
+        {
+          "code": "B1-N-L1",
+          "indicatorCode": "B1-I1",
+          "orderIndex": 1,
+          "questionText": "Pada $n = 9$, $P(n) = 5n + 3$ dan $Q(n) = 7n - 1$. Selisih biaya $Q$ dikurangi $P$ adalah ...",
+          "options": {
+            "A": "10",
+            "B": "12",
+            "C": "18",
+            "D": "14"
+          },
+          "correctOption": "D",
+          "explanation": "$P(9) = 48$, $Q(9) = 62$, sehingga selisihnya 14."
+        },
+        {
+          "code": "B1-N-L2",
+          "indicatorCode": "B1-I2",
+          "orderIndex": 2,
+          "questionText": "Sebanyak 16 data diperiksa sekali; 5 yang lolos masing-masing diperiksa 3 kali lagi. Total perbandingan adalah ...",
+          "options": {
+            "A": "31",
+            "B": "21",
+            "C": "48",
+            "D": "80"
+          },
+          "correctOption": "A",
+          "explanation": "Tahap awal 16 perbandingan ditambah 15 perbandingan lanjutan menghasilkan 31."
+        },
+        {
+          "code": "B1-N-L3",
+          "indicatorCode": "B1-I3",
+          "orderIndex": 3,
+          "questionText": "Biaya 4 dan 9 memiliki peluang 0,6 dan 0,4. Rata-ratanya adalah ...",
+          "options": {
+            "A": "5",
+            "B": "6,5",
+            "C": "6",
+            "D": "9"
+          },
+          "correctOption": "C",
+          "explanation": "Rata-rata $4(0,6) + 9(0,4) = 2,4 + 3,6 = 6$. Hasilnya dipengaruhi peluang, bukan sekadar banyaknya jenis kejadian."
+        }
+      ]
+    },
+    {
+      "code": "B1-A",
+      "chapterCode": "B1",
+      "packageType": "ADVANCE",
+      "content": {
+        "conceptSummary": "analisis menghubungkan ukuran masukan dengan banyaknya pekerjaan algoritma. Pilihan operasi dan kasus masukan memengaruhi fungsi biaya. Pengukuran detik perlu memperhatikan perangkat dan kondisi eksekusi, sedangkan model operasi membantu membandingkan algoritma dengan ukuran yang sama.\n\n**Bacaan konsep:** R1 dan R6.",
+        "sections": [
+          {
+            "indicatorCode": "B1-I1",
+            "title": "Menentukan batas perubahan pilihan",
+            "explanationMarkdown": "Perbandingan fungsi dapat ditulis sebagai pertidaksamaan untuk menentukan ukuran saat suatu metode lebih hemat. Ketentuan operasi dan pekerjaan yang diselesaikan tetap harus sama.",
+            "exampleCode": "B1-A-C1",
+            "exampleMarkdown": "$P(n) = 6n + 12$ dan $Q(n) = 9n$. Syarat $P$ lebih hemat adalah $6n + 12 < 9n$, sehingga $n > 4$. Keduanya sama pada $n = 4$. Untuk $n$ bulat positif, $P$ mulai lebih hemat pada $n = 5$. Pernyataan ini berasal dari model yang diberikan, bukan hasil pengukuran perangkat."
+          },
+          {
+            "indicatorCode": "B1-I2",
+            "title": "Biaya yang bergantung pada hasil tahap awal",
+            "explanationMarkdown": "",
+            "exampleCode": "B1-A-C2",
+            "exampleMarkdown": "Pemeriksaan awal selalu memerlukan $n$ perbandingan. Jika $r$ data lolos, setiap data itu menerima 4 perbandingan tambahan. Fungsi biayanya $C(n, r) = n + 4r$, dengan $0 \\le r \\le n$. Pada $n = 14$ dan $r = 5$, $C = 34$; untuk $n$ yang sama, biaya yang mungkin berkisar dari 14 sampai 70. Menyebut $n$ saja belum menentukan biaya eksaknya."
+          },
+          {
+            "indicatorCode": "B1-I3",
+            "title": "Membandingkan metode melalui distribusi",
+            "explanationMarkdown": "",
+            "exampleCode": "B1-A-C3",
+            "exampleMarkdown": "Dua kondisi berukuran sama memiliki peluang 0,8 dan 0,2. Metode $P$ berbiaya 2 dan 20, sedangkan $Q$ berbiaya 7 pada kedua kondisi. Rata-rata $P = 5,6$ dan $Q = 7$. $P$ lebih rendah pada ukuran rata-rata, tetapi biaya terburuk $P = 20$ melebihi $Q = 7$. Pilihan bergantung pada apakah sasaran analisis berupa rata-rata atau jaminan biaya terburuk."
+          }
+        ],
+        "keyTakeawayTitle": "Model operasi vs. detik",
+        "keyTakeawayMarkdown": "Jika dua fungsi biaya berpotongan, jelaskan pilihan untuk ukuran kecil dan besar. Selisih operasi pada satu ukuran belum cukup untuk menyimpulkan laju pertumbuhan.",
+        "referenceNote": "Sumber: Presentation 01 hlm. 5-8; Presentation 02 slide 2-6, 10"
+      },
+      "practiceExercises": [
+        {
+          "code": "B1-A-L1",
+          "indicatorCode": "B1-I1",
+          "orderIndex": 1,
+          "questionText": "$P(n) = 4n + 18$ dan $Q(n) = 7n$. Nilai bulat positif terkecil agar $P$ lebih hemat adalah ...",
+          "options": {
+            "A": "5",
+            "B": "6",
+            "C": "7",
+            "D": "8"
+          },
+          "correctOption": "C",
+          "explanation": "$4n + 18 < 7n$ memberikan $n > 6$. Bilangan bulat pertama yang memenuhi ialah 7."
+        },
+        {
+          "code": "B1-A-L2",
+          "indicatorCode": "B1-I2",
+          "orderIndex": 2,
+          "questionText": "Model $C(n, r) = 2n + 3r$, dengan $n = 13$ dan $r = 4$. Biayanya ...",
+          "options": {
+            "A": "30",
+            "B": "38",
+            "C": "39",
+            "D": "51"
+          },
+          "correctOption": "B",
+          "explanation": "$C = 26 + 12 = 38$. Pisahkan pengaruh ukuran masukan dan jumlah data yang lolos."
+        },
+        {
+          "code": "B1-A-L3",
+          "indicatorCode": "B1-I3",
+          "orderIndex": 3,
+          "questionText": "Dua kondisi berpeluang 0,75 dan 0,25. $P$ berbiaya 4 dan 16; $Q$ selalu berbiaya 8. Pernyataan yang tepat adalah ...",
+          "options": {
+            "A": "Rata-rata $P = 7$ dan biaya terburuk $Q$ lebih rendah.",
+            "B": "Rata-rata $P = 10$ dan biaya terburuk $P$ lebih rendah.",
+            "C": "$P$ dan $Q$ memiliki biaya terburuk sama.",
+            "D": "$Q$ memiliki rata-rata 7."
+          },
+          "correctOption": "A",
+          "explanation": "Rata-rata $P = 4(0,75) + 16(0,25) = 7$; $Q = 8$. Biaya terburuk $Q$ adalah 8, lebih rendah daripada $P$ yang mencapai 16."
+        }
+      ]
+    },
+    {
+      "code": "B2-R",
+      "chapterCode": "B2",
+      "packageType": "REMEDIAL",
+      "content": {
+        "conceptSummary": "notasi asimtotik membahas pertumbuhan ketika $n$ membesar. Untuk fungsi biaya tak negatif, $O$ memberi batas atas sampai faktor konstan; $\\Omega$ memberi batas bawah; $\\Theta$ memberi kedua batas dengan kelas fungsi yang sama. Analisis kasus dan jenis batas adalah dua hal berbeda.\n\n**Bacaan konsep:** R3, R4, dan R5.",
+        "sections": [
+          {
+            "indicatorCode": "B2-I1",
+            "title": "Membaca tiga notasi",
+            "explanationMarkdown": "Untuk $n$ yang cukup besar, $T(n)$ berada dalam $O(g(n))$ bila $T(n) \\le c \\cdot g(n)$ untuk suatu konstanta positif $c$. Notasi $\\Omega$ membalik arah pertidaksamaan, sedangkan $\\Theta$ membutuhkan batas bawah dan atas. Nilai ambang $n_0$ menentukan mulai ukuran mana batas berlaku.",
+            "exampleCode": "B2-R-C1",
+            "exampleMarkdown": "$T(n) = 5n + 2$. Untuk $n \\ge 1$, $5n \\le T(n) \\le 7n$ karena $2 \\le 2n$. Jadi $T(n)$ berada dalam $\\Omega(n)$, $O(n)$, dan $\\Theta(n)$. Konstanta 5 dan 7 boleh berbeda. $O(n)$ di sini berbicara tentang batas fungsi $T$, bukan otomatis tentang kasus terburuk algoritma."
+          },
+          {
+            "indicatorCode": "B2-I2",
+            "title": "Mengamati pola pertumbuhan",
+            "explanationMarkdown": "Urutan kelas dasar dari pertumbuhan lebih lambat ke lebih cepat adalah konstan, logaritmik, linear, kuadratik, lalu eksponensial. Urutan ini membandingkan perilaku ketika $n$ membesar; nilai pada satu ukuran kecil belum cukup.",
+            "exampleCode": "B2-R-C2",
+            "exampleMarkdown": "Untuk fungsi $1$, $\\log_2 n$, $n$, $n^2$, dan $2^n$ pada $n = 8$, nilainya $1, 3, 8, 64$, dan $256$. Ketika $n = 16$, nilainya $1, 4, 16, 256$, dan $65.536$. Fungsi linear menjadi dua kali, kuadratik menjadi empat kali, dan logaritma bertambah satu."
+          },
+          {
+            "indicatorCode": "B2-I3",
+            "title": "Memilih komponen dominan",
+            "explanationMarkdown": "Pada penjumlahan polinom dengan koefisien utama positif, suku berpangkat terbesar menentukan kelas ketat. Koefisien tetap masih digunakan ketika menghitung jumlah operasi eksak.",
+            "exampleCode": "B2-R-C3",
+            "exampleMarkdown": "$T(n) = 3n^2 + 7n + 4$ memiliki komponen dominan $n^2$ sehingga kelas ketatnya $\\Theta(n^2)$. Pada $n = 6$, biaya eksaknya $108 + 42 + 4 = 154$, bukan 36. Kelas pertumbuhan dan nilai biaya merupakan jawaban untuk dua pertanyaan berbeda."
+          }
+        ],
+        "keyTakeawayTitle": "Pembuktian batas",
+        "keyTakeawayMarkdown": "Untuk setiap $n \\ge n_0$, tunjukkan $T(n) \\le c \\cdot g(n)$ untuk $O$, $T(n) \\ge c \\cdot g(n)$ untuk $\\Omega$, atau keduanya untuk $\\Theta$.",
+        "referenceNote": "Sumber: Presentation 03 slide 4-11; Presentation 04 slide 3-8"
+      },
+      "practiceExercises": [
+        {
+          "code": "B2-R-L1",
+          "indicatorCode": "B2-I1",
+          "orderIndex": 1,
+          "questionText": "Jika $2n \\le T(n) \\le 9n$ untuk semua $n \\ge 1$, apa kelas pertumbuhan ketat $T(n)$?",
+          "options": {
+            "A": "$T(n) \\in \\Theta(n^2)$",
+            "B": "$T(n) \\in \\Theta(n)$",
+            "C": "$T(n) \\in \\Theta(1)$",
+            "D": "$T(n) \\in \\Theta(2^n)$"
+          },
+          "correctOption": "B",
+          "explanation": "$T$ memiliki batas bawah dan atas yang sama-sama linear.",
+          "feedback": "Pada L1, $2n$ dan $9n$ mengapit $T(n)$ dengan kelas $n$ yang sama. Pada L2, gunakan $(2n)^2 = 4n^2$; penggandaan ukuran masukan tidak selalu menggandakan biaya."
+        },
+        {
+          "code": "B2-R-L2",
+          "indicatorCode": "B2-I2",
+          "orderIndex": 2,
+          "questionText": "Ketika $n$ berubah dari 10 menjadi 20, fungsi $n^2$ berubah dengan faktor ...",
+          "options": {
+            "A": "1",
+            "B": "2",
+            "C": "4",
+            "D": "10"
+          },
+          "correctOption": "C",
+          "explanation": "Perbandingannya $20^2 / 10^2 = 400 / 100 = 4$.",
+          "feedback": "Pada L1, $2n$ dan $9n$ mengapit $T(n)$ dengan kelas $n$ yang sama. Pada L2, gunakan $(2n)^2 = 4n^2$; penggandaan ukuran masukan tidak selalu menggandakan biaya."
+        },
+        {
+          "code": "B2-R-L3",
+          "indicatorCode": "B2-I3",
+          "orderIndex": 3,
+          "questionText": "Kelas ketat $6n^2 + 11n + 5$ adalah ...",
+          "options": {
+            "A": "$\\Theta(n^2)$",
+            "B": "$\\Theta(n)$",
+            "C": "$\\Theta(\\log_2 n)$",
+            "D": "$\\Theta(1)$"
+          },
+          "correctOption": "A",
+          "explanation": "Suku $n^2$ mendominasi ketika $n$ membesar. Jangan mengubah fungsi lengkap menjadi $n^2$ saat diminta biaya eksak pada suatu $n$."
+        }
+      ]
+    },
+    {
+      "code": "B2-N",
+      "chapterCode": "B2",
+      "packageType": "REINFORCEMENT",
+      "content": {
+        "conceptSummary": "notasi asimtotik membahas pertumbuhan ketika $n$ membesar. Untuk fungsi biaya tak negatif, $O$ memberi batas atas sampai faktor konstan; $\\Omega$ memberi batas bawah; $\\Theta$ memberi kedua batas dengan kelas fungsi yang sama. Analisis kasus dan jenis batas adalah dua hal berbeda.\n\n**Bacaan konsep:** R3, R4, dan R5.",
+        "sections": [
+          {
+            "indicatorCode": "B2-I1",
+            "title": "Menentukan konstanta batas",
+            "explanationMarkdown": "",
+            "exampleCode": "B2-N-C1",
+            "exampleMarkdown": "Untuk $T(n) = 4n^2 + 7n + 2$ dan $n \\ge 1$, berlaku $7n \\le 7n^2$ serta $2 \\le 2n^2$. Dengan demikian $T(n) \\le 13n^2$. Batas bawah $T(n) \\ge 4n^2$ juga berlaku. Kita dapat memilih $c_1 = 4$, $c_2 = 13$, dan $n_0 = 1$ untuk menyatakan $\\Theta(n^2)$. Satu pilihan konstanta yang sah sudah cukup; tidak harus nilai paling kecil."
+          },
+          {
+            "indicatorCode": "B2-I2",
+            "title": "Menghubungkan perubahan ukuran dengan biaya",
+            "explanationMarkdown": "",
+            "exampleCode": "B2-N-C2",
+            "exampleMarkdown": "Jika $n$ berubah dari 5 menjadi 10, fungsi $3n$ berubah dari 15 menjadi 30, sedangkan $2^n$ berubah dari 32 menjadi 1.024. Faktor pertumbuhannya masing-masing 2 dan 32. Menggandakan ukuran tidak berarti menggandakan semua jenis fungsi."
+          },
+          {
+            "indicatorCode": "B2-I3",
+            "title": "Menyederhanakan sebelum menentukan dominasi",
+            "explanationMarkdown": "",
+            "exampleCode": "B2-N-C3",
+            "exampleMarkdown": "Pada $T(n) = 2(n + 1)^2 + 3n$, uraikan kuadrat: $T(n) = 2n^2 + 7n + 2$. Kelas ketatnya $\\Theta(n^2)$. Penulisan bentuk awal tidak mengubah hasil; yang diperlukan ialah mengenali pangkat terbesar setelah seluruh operasi aljabar dikerjakan."
+          }
+        ],
+        "keyTakeawayTitle": "Pembuktian batas",
+        "keyTakeawayMarkdown": "Contoh penggandaan menurut hierarki slide: $\\log_2(2n)$ naik satu, sedangkan $(2n)^2$ menjadi empat kali $n^2$.",
+        "referenceNote": "Sumber: Presentation 03 slide 4-11; Presentation 04 slide 3-8"
+      },
+      "practiceExercises": [
+        {
+          "code": "B2-N-L1",
+          "indicatorCode": "B2-I1",
+          "orderIndex": 1,
+          "questionText": "Untuk $T(n) = 8n + 6$ dan $n \\ge 1$, konstanta $c$ yang sah agar $T(n) \\le cn$ adalah ...",
+          "options": {
+            "A": "6",
+            "B": "8",
+            "C": "10",
+            "D": "14"
+          },
+          "correctOption": "D",
+          "explanation": "$8n + 6 \\le 8n + 6n = 14n$ untuk $n \\ge 1$. Pilihan 10 gagal pada $n = 1$ sehingga tidak memenuhi ambang yang ditetapkan."
+        },
+        {
+          "code": "B2-N-L2",
+          "indicatorCode": "B2-I2",
+          "orderIndex": 2,
+          "questionText": "Nilai $2^n$ ketika $n$ berubah dari 6 menjadi 12 meningkat dengan faktor ...",
+          "options": {
+            "A": "2",
+            "B": "6",
+            "C": "64",
+            "D": "128"
+          },
+          "correctOption": "C",
+          "explanation": "$2^{12} / 2^6 = 2^6 = 64$."
+        },
+        {
+          "code": "B2-N-L3",
+          "indicatorCode": "B2-I3",
+          "orderIndex": 3,
+          "questionText": "Kelas ketat $(n + 3)^2 + 2n$ adalah ...",
+          "options": {
+            "A": "$\\Theta(n)$",
+            "B": "$\\Theta(n^2)$",
+            "C": "$\\Theta(n^3)$",
+            "D": "$\\Theta(2^n)$"
+          },
+          "correctOption": "B",
+          "explanation": "Uraiannya $n^2 + 8n + 9$ sehingga komponen dominannya $n^2$."
+        }
+      ]
+    },
+    {
+      "code": "B2-A",
+      "chapterCode": "B2",
+      "packageType": "ADVANCE",
+      "content": {
+        "conceptSummary": "notasi asimtotik membahas pertumbuhan ketika $n$ membesar. Untuk fungsi biaya tak negatif, $O$ memberi batas atas sampai faktor konstan; $\\Omega$ memberi batas bawah; $\\Theta$ memberi kedua batas dengan kelas fungsi yang sama. Analisis kasus dan jenis batas adalah dua hal berbeda.\n\n**Bacaan konsep:** R3, R4, dan R5.",
+        "sections": [
+          {
+            "indicatorCode": "B2-I1",
+            "title": "Memeriksa batas yang benar tetapi kurang ketat",
+            "explanationMarkdown": "",
+            "exampleCode": "B2-A-C1",
+            "exampleMarkdown": "Fungsi $T(n) = 7n + 9$ berada dalam $O(n^2)$ karena untuk $n \\ge 1$ berlaku $7n + 9 \\le 16n^2$. Namun fungsi itu juga memenuhi $7n \\le T(n) \\le 16n$, sehingga kelas ketatnya $\\Theta(n)$. Pernyataan $O(n^2)$ sah, tetapi tidak memberikan batas atas paling informatif untuk fungsi tersebut. Kesalahan yang perlu dihindari ialah menganggap setiap pernyataan $O$ sudah menunjukkan kelas ketat."
+          },
+          {
+            "indicatorCode": "B2-I2",
+            "title": "Membaca dominasi dan perpotongan",
+            "explanationMarkdown": "",
+            "exampleCode": "B2-A-C2",
+            "exampleMarkdown": "Bandingkan $P(n) = 50n$ dan $Q(n) = n^2$. Pada $n = 10$, $P = 500$ dan $Q = 100$. Pada $n = 100$, $P = 5.000$ dan $Q = 10.000$. Keduanya sama pada $n = 50$. Contoh ini menunjukkan mengapa pertumbuhan lebih lambat belum menjamin biaya lebih kecil pada setiap ukuran."
+          },
+          {
+            "indicatorCode": "B2-I3",
+            "title": "Memeriksa pembatalan suku",
+            "explanationMarkdown": "",
+            "exampleCode": "B2-A-C3",
+            "exampleMarkdown": "$T(n) = (n + 2)^2 - n^2 = 4n + 4$. Walaupun bentuk awal menampilkan $n^2$, suku kuadrat saling menghilangkan sehingga kelas ketatnya $\\Theta(n)$. Untuk $U(n) = 2^n + n^2$, komponen eksponensial mendominasi dan kelas ketatnya $\\Theta(2^n)$. Lakukan penyederhanaan lengkap sebelum memilih komponen dominan."
+          }
+        ],
+        "keyTakeawayTitle": "Pembuktian batas",
+        "keyTakeawayMarkdown": "Gunakan $g(n)$ yang sama ketika memasangkan batas atas dan bawah. Sederhanakan fungsi biaya sebelum memilih suku dominan, terutama jika suku utama dapat saling hapus.",
+        "referenceNote": "Sumber: Presentation 03 slide 4-11; Presentation 04 slide 3-8"
+      },
+      "practiceExercises": [
+        {
+          "code": "B2-A-L1",
+          "indicatorCode": "B2-I1",
+          "orderIndex": 1,
+          "questionText": "Jika $T(n) = 9n + 3$, pernyataan yang benar adalah ...",
+          "options": {
+            "A": "$T(n) \\in O(n^2)$ dan $\\Theta(n)$",
+            "B": "$T(n) \\in \\Theta(n^2)$ karena juga $O(n^2)$.",
+            "C": "$T(n) \\in \\Theta(1)$.",
+            "D": "$T(n)$ tidak memiliki batas atas."
+          },
+          "correctOption": "A",
+          "explanation": "Batas atas kuadratik dapat sah untuk fungsi linear; $\\Theta(n)$ menyatakan kelas ketatnya."
+        },
+        {
+          "code": "B2-A-L2",
+          "indicatorCode": "B2-I2",
+          "orderIndex": 2,
+          "questionText": "$P(n) = 30n$ dan $Q(n) = n^2$. Untuk $n$ bulat positif, $P$ lebih kecil daripada $Q$ ketika ...",
+          "options": {
+            "A": "$n < 30$",
+            "B": "$n = 30$ saja",
+            "C": "semua $n \\ge 1$",
+            "D": "$n > 30$"
+          },
+          "correctOption": "D",
+          "explanation": "$30n < n^2$ dengan $n > 0$, setara dengan $30 < n$."
+        },
+        {
+          "code": "B2-A-L3",
+          "indicatorCode": "B2-I3",
+          "orderIndex": 3,
+          "questionText": "Kelas ketat $(n + 4)^2 - n^2 + 3$ adalah ...",
+          "options": {
+            "A": "$\\Theta(n^2)$",
+            "B": "$\\Theta(n)$",
+            "C": "$\\Theta(n^3)$",
+            "D": "$\\Theta(1)$"
+          },
+          "correctOption": "B",
+          "explanation": "Uraikan menjadi $8n + 19$. Suku kuadrat hilang, sehingga pertumbuhannya linear."
+        }
+      ]
+    },
+    {
+      "code": "B3-R",
+      "chapterCode": "B3",
+      "packageType": "REMEDIAL",
+      "content": {
+        "conceptSummary": "biaya percabangan mengikuti jalur yang dijalankan. Untuk perulangan, tulis banyak iterasi dan pekerjaan setiap iterasi. Batas yang bergantung pada indeks luar perlu dijumlahkan sesuai nilainya.\n\n**Bacaan konsep:** R1 dan R6; contoh dan penurunan berikut memakai model operasi yang dinyatakan.",
+        "sections": [
+          {
+            "indicatorCode": "B3-I1",
+            "title": "Menelusuri jalur percabangan",
+            "explanationMarkdown": "",
+            "pseudocode": "jika x > 10:\n    lakukan 4 penjumlahan\nselain itu:\n    lakukan 7 penjumlahan",
+            "exampleCode": "B3-R-C1",
+            "exampleMarkdown": "Untuk $x = 13$, kondisi benar sehingga dijalankan 4 penjumlahan. Untuk $x = 8$, kondisi salah dan dijalankan 7 penjumlahan. Pada satu pemanggilan, kedua cabang tidak dijumlahkan menjadi 11. Bila ukuran yang diminta hanya penjumlahan, pemeriksaan $x > 10$ tidak ikut dihitung sebagai penjumlahan. Karena kedua cabang memiliki panjang tetap, biaya total struktur ini $\\Theta(1)$."
+          },
+          {
+            "indicatorCode": "B3-I2",
+            "title": "Menghitung perulangan tunggal",
+            "explanationMarkdown": "",
+            "pseudocode": "untuk i = 1 sampai n:\n    s = s + 2",
+            "exampleCode": "B3-R-C2",
+            "exampleMarkdown": "Jika $n = 6$, $i$ bernilai $1, 2, 3, 4, 5,$ dan $6$. Pernyataan penjumlahan dikerjakan 6 kali. Secara umum jumlahnya $n$ dan kelas ketatnya $\\Theta(n)$. Cara aman ialah menuliskan nilai awal, nilai akhir yang masih diizinkan, dan perubahan indeks. Kesalahan satu iterasi sering muncul karena lupa bahwa batas akhir inklusif."
+          },
+          {
+            "indicatorCode": "B3-I3",
+            "title": "Perulangan bersarang dengan batas mandiri",
+            "explanationMarkdown": "",
+            "pseudocode": "untuk i = 1 sampai n:\n    untuk j = 1 sampai 3:\n        s = s + 1",
+            "exampleCode": "B3-R-C3",
+            "exampleMarkdown": "Saat $n = 4$, terdapat 4 putaran luar; setiap putaran menjalankan 3 penjumlahan. Total 12, dan secara umum $3n$. Kompleksitasnya $\\Theta(n)$. Dua perulangan bersarang tidak otomatis berarti $\\Theta(n^2)$; lihat apakah kedua batas bertambah bersama $n$."
+          }
+        ],
+        "keyTakeawayTitle": "Penelusuran kode",
+        "keyTakeawayMarkdown": "Catat hasil kondisi, nilai indeks, dan satu operasi yang diukur. Untuk `IF-ELSE`, hanya badan cabang terpilih yang berjalan.",
+        "referenceNote": "Sumber: RPS pertemuan 4; Presentation 05 slide 4-9"
+      },
+      "practiceExercises": [
+        {
+          "code": "B3-R-L1",
+          "indicatorCode": "B3-I1",
+          "orderIndex": 1,
+          "questionText": "Cabang benar menjalankan 3 perkalian dan cabang salah menjalankan 8 perkalian. Jika kondisi salah, banyak perkalian adalah ...",
+          "options": {
+            "A": "3",
+            "B": "5",
+            "C": "8",
+            "D": "11"
+          },
+          "correctOption": "C",
+          "explanation": "Hanya cabang salah yang dijalankan sehingga ada 8 perkalian."
+        },
+        {
+          "code": "B3-R-L2",
+          "indicatorCode": "B3-I2",
+          "orderIndex": 2,
+          "questionText": "Perulangan $i = 2$ sampai $n$ dengan langkah 1 menjalankan satu penjumlahan per iterasi. Untuk $n = 9$, jumlahnya dan kelas ketatnya adalah ...",
+          "options": {
+            "A": "9 dan $\\Theta(1)$",
+            "B": "8 dan $\\Theta(n)$",
+            "C": "7 dan $\\Theta(n^2)$",
+            "D": "10 dan $\\Theta(n)$"
+          },
+          "correctOption": "B",
+          "explanation": "Nilai indeks 2 sampai 9 berjumlah 8. Secara umum $n - 1$ memiliki pertumbuhan linear.",
+          "feedback": "L2 memakai batas akhir inklusif, sehingga $n$ juga diproses. Pada L3, angka 5 tetap pada setiap putaran luar. Jika batas dalam bergantung pada $i$, susun penjumlahan terlebih dahulu."
+        },
+        {
+          "code": "B3-R-L3",
+          "indicatorCode": "B3-I3",
+          "orderIndex": 3,
+          "questionText": "Perulangan luar berjalan $n$ kali dan dalam selalu 5 kali. Total operasi inti dan kompleksitasnya adalah ...",
+          "options": {
+            "A": "$n + 5$ dan $\\Theta(n)$",
+            "B": "$5n$ dan $\\Theta(n^2)$",
+            "C": "$n^2$ dan $\\Theta(n^2)$",
+            "D": "$5n$ dan $\\Theta(n)$"
+          },
+          "correctOption": "D",
+          "explanation": "Kalikan $n$ dengan 5. Faktor 5 tetap sehingga pertumbuhannya linear.",
+          "feedback": "L2 memakai batas akhir inklusif, sehingga $n$ juga diproses. Pada L3, angka 5 tetap pada setiap putaran luar. Jika batas dalam bergantung pada $i$, susun penjumlahan terlebih dahulu."
+        }
+      ]
+    },
+    {
+      "code": "B3-N",
+      "chapterCode": "B3",
+      "packageType": "REINFORCEMENT",
+      "content": {
+        "conceptSummary": "biaya percabangan mengikuti jalur yang dijalankan. Untuk perulangan, tulis banyak iterasi dan pekerjaan setiap iterasi. Batas yang bergantung pada indeks luar perlu dijumlahkan sesuai nilainya.\n\n**Bacaan konsep:** R1 dan R6; contoh dan penurunan berikut memakai model operasi yang dinyatakan.",
+        "sections": [
+          {
+            "indicatorCode": "B3-I1",
+            "title": "Percabangan yang memuat perulangan",
+            "explanationMarkdown": "",
+            "pseudocode": "jika mode = 1:\n    ulangi n kali: s = s + 1\nselain itu:\n    ulangi 2n kali: s = s + 1",
+            "exampleCode": "B3-N-C1",
+            "exampleMarkdown": "Jika $n = 7$ dan `mode = 1`, penjumlahan berlangsung 7 kali; bila `mode` selain 1, jumlahnya 14. Kedua cabang $\\Theta(n)$, meskipun biaya eksaknya berbeda. Biaya satu eksekusi tetap diambil dari cabang terpilih."
+          },
+          {
+            "indicatorCode": "B3-I2",
+            "title": "Langkah indeks yang lebih besar",
+            "explanationMarkdown": "",
+            "exampleCode": "B3-N-C2",
+            "exampleMarkdown": "Perulangan $i = 3$ sampai $n$ dengan langkah 2 memiliki indeks $3, 5, 7,$ dan seterusnya. Untuk $n = 12$ indeks terakhir 11 dan terdapat 5 iterasi. Untuk $n \\ge 3$ banyaknya iterasi adalah $\\lfloor (n - 3)/2 \\rfloor + 1$. Karena langkah 2 tetap, kompleksitasnya $\\Theta(n)$ bila pekerjaan setiap iterasi konstan."
+          },
+          {
+            "indicatorCode": "B3-I3",
+            "title": "Batas dalam yang bergantung pada indeks luar",
+            "explanationMarkdown": "",
+            "pseudocode": "untuk i = 1 sampai n:\n    untuk j = 1 sampai i:\n        s = s + 1",
+            "exampleCode": "B3-N-C3",
+            "exampleMarkdown": "Pada $n = 5$, banyak penjumlahan setiap putaran luar adalah $1, 2, 3, 4,$ dan $5$. Total 15. Secara umum jumlahnya $n(n + 1)/2$, sehingga kelas ketatnya $\\Theta(n^2)$. Mengalikan $n$ dengan $n$ memberi batas atas, tetapi tidak memberi hitungan eksak pola segitiga ini."
+          }
+        ],
+        "keyTakeawayTitle": "Penelusuran kode",
+        "keyTakeawayMarkdown": "Terjemahkan `range(a, b)` ke nilai `a` sampai `b-1` jika langkahnya satu. Untuk loop dalam dengan batas bergantung pada $i$, buat satu baris hitungan per nilai $i$.",
+        "referenceNote": "Sumber: RPS pertemuan 4; Presentation 05 slide 4-9"
+      },
+      "practiceExercises": [
+        {
+          "code": "B3-N-L1",
+          "indicatorCode": "B3-I1",
+          "orderIndex": 1,
+          "questionText": "Cabang benar memakai $n$ operasi, cabang salah $3n$ operasi. Untuk $n = 8$ dan kondisi salah, jumlahnya ...",
+          "options": {
+            "A": "24",
+            "B": "8",
+            "C": "16",
+            "D": "32"
+          },
+          "correctOption": "A",
+          "explanation": "Cabang salah memakai $3 \\times 8 = 24$ operasi."
+        },
+        {
+          "code": "B3-N-L2",
+          "indicatorCode": "B3-I2",
+          "orderIndex": 2,
+          "questionText": "Perulangan $i = 2$ sampai 14 dengan langkah 3 memiliki berapa iterasi?",
+          "options": {
+            "A": "4",
+            "B": "6",
+            "C": "7",
+            "D": "5"
+          },
+          "correctOption": "D",
+          "explanation": "Indeks yang dijalankan adalah $2, 5, 8, 11,$ dan $14$. Langkah indeks harus diperhitungkan."
+        },
+        {
+          "code": "B3-N-L3",
+          "indicatorCode": "B3-I3",
+          "orderIndex": 3,
+          "questionText": "Perulangan dalam $j = 1$ sampai $i$ untuk setiap $i = 1$ sampai 7 menjalankan operasi inti sebanyak ...",
+          "options": {
+            "A": "21",
+            "B": "49",
+            "C": "28",
+            "D": "14"
+          },
+          "correctOption": "C",
+          "explanation": "Jumlahnya $7 \\times 8/2 = 28$, sesuai deret $1 + 2 + \\dots + 7$."
+        }
+      ]
+    },
+    {
+      "code": "B3-A",
+      "chapterCode": "B3",
+      "packageType": "ADVANCE",
+      "content": {
+        "conceptSummary": "biaya percabangan mengikuti jalur yang dijalankan. Untuk perulangan, tulis banyak iterasi dan pekerjaan setiap iterasi. Batas yang bergantung pada indeks luar perlu dijumlahkan sesuai nilainya.\n\n**Bacaan konsep:** R1 dan R6; contoh dan penurunan berikut memakai model operasi yang dinyatakan.",
+        "sections": [
+          {
+            "indicatorCode": "B3-I1",
+            "title": "Memisahkan biaya cabang dan kasus",
+            "explanationMarkdown": "",
+            "exampleCode": "B3-A-C1",
+            "exampleMarkdown": "Suatu kondisi memilih antara $n$ operasi dan $n^2$ operasi. Untuk $n = 9$, biayanya 9 atau 81. Jika kedua kondisi mungkin pada setiap ukuran, kasus terbaik tumbuh $\\Theta(n)$ dan terburuk $\\Theta(n^2)$. Bila cabang linear berpeluang 0,9 dan cabang kuadratik 0,1, biaya rata-ratanya $0,9n + 0,1n^2$, yang masih $\\Theta(n^2)$. Peluang ini merupakan asumsi contoh, bukan peluang bawaan struktur `IF`."
+          },
+          {
+            "indicatorCode": "B3-I2",
+            "title": "Perulangan dengan perubahan indeks perkalian",
+            "explanationMarkdown": "",
+            "pseudocode": "i = 1\nselama i <= n:\n    lakukan satu operasi inti\n    i = 2 * i",
+            "exampleCode": "B3-A-C2",
+            "exampleMarkdown": "Untuk $n = 20$, $i$ bernilai $1, 2, 4, 8,$ dan $16$, lalu menjadi $32$ dan berhenti. Ada 5 operasi inti. Secara umum, untuk $n \\ge 1$ jumlahnya $\\lfloor \\log_2 n \\rfloor + 1$ sehingga kompleksitasnya $\\Theta(\\log n)$ ketika $n$ membesar. Satu perulangan dapat bersifat logaritmik jika indeksnya bertambah secara perkalian."
+          },
+          {
+            "indicatorCode": "B3-I3",
+            "title": "Menggabungkan dua bagian bersarang",
+            "explanationMarkdown": "",
+            "exampleCode": "B3-A-C3",
+            "exampleMarkdown": "Bagian pertama memiliki $i = 1$ sampai $n$ dan $j = 1$ sampai $i$, sehingga biayanya $n(n + 1)/2$. Setelah selesai, bagian kedua memiliki $n$ putaran luar dan 2 operasi per putaran, sehingga biayanya $2n$. Total $n(n + 1)/2 + 2n = (n^2 + 5n)/2$. Pada $n = 6$ totalnya $21 + 12 = 33$; kelas ketatnya $\\Theta(n^2)$. Tahapan berurutan dijumlahkan setelah biaya masing-masing ditentukan."
+          }
+        ],
+        "keyTakeawayTitle": "Penelusuran kode",
+        "keyTakeawayMarkdown": "Bandingkan batas independen dan dependen. Jika loop dalam berjalan $n - i$ kali untuk $i = 1$ sampai $n - 1$, jumlahkan $(n - 1) + \\dots + 1$; uji dengan $n$ kecil sebelum menyimpulkan $\\Theta(n^2)$.",
+        "referenceNote": "Sumber: RPS pertemuan 4; Presentation 05 slide 4-9"
+      },
+      "practiceExercises": [
+        {
+          "code": "B3-A-L1",
+          "indicatorCode": "B3-I1",
+          "orderIndex": 1,
+          "questionText": "Cabang $P$ memakai $2n$ operasi dan cabang $Q$ memakai $n^2$. Jika $n = 11$ dan $Q$ dipilih, biayanya adalah ...",
+          "options": {
+            "A": "22",
+            "B": "121",
+            "C": "143",
+            "D": "242"
+          },
+          "correctOption": "B",
+          "explanation": "Biaya berasal dari $Q$, yaitu $11^2 = 121$. Jangan menambahkan biaya $P$ yang tidak dijalankan."
+        },
+        {
+          "code": "B3-A-L2",
+          "indicatorCode": "B3-I2",
+          "orderIndex": 2,
+          "questionText": "Pada pseudocode penggandaan $i$ dari 1 selama $i \\le n$, banyak operasi inti untuk $n = 50$ adalah ...",
+          "options": {
+            "A": "5",
+            "B": "7",
+            "C": "25",
+            "D": "6"
+          },
+          "correctOption": "D",
+          "explanation": "Indeksnya $1, 2, 4, 8, 16,$ dan $32$, lalu $64$ menghentikan proses. Ada 6 operasi inti."
+        },
+        {
+          "code": "B3-A-L3",
+          "indicatorCode": "B3-I3",
+          "orderIndex": 3,
+          "questionText": "Untuk $i = 1$ sampai $n$, perulangan dalam menjalankan $j = i$ sampai $n$. Pada $n = 8$, total operasi inti adalah ...",
+          "options": {
+            "A": "36",
+            "B": "64",
+            "C": "28",
+            "D": "16"
+          },
+          "correctOption": "A",
+          "explanation": "Banyak iterasi dalam berturut-turut $8, 7, \\dots, 1$. Jumlahnya $8 \\times 9/2 = 36$, dengan pertumbuhan $\\Theta(n^2)$."
+        }
+      ]
+    },
+    {
+      "code": "B4-R",
+      "chapterCode": "B4",
+      "packageType": "REMEDIAL",
+      "content": {
+        "conceptSummary": "rekursi menyelesaikan masalah melalui pemanggilan dengan ukuran lebih kecil sampai mencapai kasus dasar. Relasi rekurensi menjumlahkan biaya pemanggilan rekursif dan pekerjaan lokal. Banyak hasil yang dikembalikan, banyak pemanggilan, dan banyak operasi aritmetika perlu dibedakan.\n\n**Bacaan konsep:** R7 dan R8.",
+        "sections": [
+          {
+            "indicatorCode": "B4-I1",
+            "title": "Kasus dasar dan alur pemanggilan",
+            "explanationMarkdown": "",
+            "pseudocode": "faktorial(n):\n    jika n = 1:\n        kembalikan 1       // n bilangan bulat positif\n    kembalikan n * faktorial(n - 1)",
+            "exampleCode": "B4-R-C1",
+            "exampleMarkdown": "Untuk $n = 4$, urutan argumen turun adalah $4, 3, 2, 1$. Pemanggilan pada $n = 1$ berhenti tanpa memanggil fungsi lagi. Nilai kembali naik sebagai $1, 2, 6,$ dan $24$. Ada 4 pemanggilan termasuk pemanggilan awal dan dasar, serta 3 perkalian. Angka 24 adalah hasil faktorial, bukan banyak pemanggilan. Batas $n$ positif sesuai spesifikasi contoh."
+          },
+          {
+            "indicatorCode": "B4-I2",
+            "title": "Menulis rekurensi dari operasi yang dipilih",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-R-C2",
+            "exampleMarkdown": "Untuk menghitung jumlah pemanggilan fungsi faktorial di atas, gunakan $C(1) = 1$. Pada $n > 1$ terdapat satu pemanggilan saat ini dan seluruh pemanggilan untuk $n - 1$, sehingga $C(n) = C(n - 1) + 1$. Uraikan: $C(4) = C(3) + 1 = C(2) + 2 = C(1) + 3 = 4$. Bila menghitung perkalian, basisnya berbeda: $M(1) = 0$ dan $M(n) = M(n - 1) + 1$."
+          },
+          {
+            "indicatorCode": "B4-I3",
+            "title": "Menghitung simpul pohon",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-R-C3",
+            "exampleMarkdown": "Bayangkan fungsi $G(n)$ yang untuk $n > 1$ memanggil $G(n/2)$ dua kali; $G(1)$ berhenti. Ambil $n = 4$. Tingkat pertama memuat satu $G(4)$, tingkat berikutnya dua $G(2)$, dan tingkat terakhir empat $G(1)$. Total $1 + 2 + 4 = 7$ pemanggilan. Pemanggilan dasar tetap dihitung meskipun tidak menghasilkan anak. Pada model satu unit biaya setiap pemanggilan, biaya total juga 7."
+          }
+        ],
+        "keyTakeawayTitle": "Jejak faktorial",
+        "keyTakeawayMarkdown": "Tuliskan argumen saat turun dan hasil saat kembali. Dengan basis 1, `faktorial(4)` mempunyai 4 pemanggilan, 3 perkalian, dan hasil 24.",
+        "referenceNote": "Sumber: Presentation 06 slide 3-4; RPS pertemuan 6"
+      },
+      "practiceExercises": [
+        {
+          "code": "B4-R-L1",
+          "indicatorCode": "B4-I1",
+          "orderIndex": 1,
+          "questionText": "Faktorial berhenti pada $n = 1$ dan mengurangi $n$ satu per panggilan. Setelah `faktorial(5)`, apa argumen berikutnya?",
+          "options": {
+            "A": "5",
+            "B": "4",
+            "C": "1",
+            "D": "0"
+          },
+          "correctOption": "B",
+          "explanation": "Argumen berkurang satu, sehingga 5 memanggil 4."
+        },
+        {
+          "code": "B4-R-L2",
+          "indicatorCode": "B4-I2",
+          "orderIndex": 2,
+          "questionText": "Jika $C(1) = 1$ dan $C(n) = C(n - 1) + 1$, maka $C(6) = \\dots$",
+          "options": {
+            "A": "5",
+            "B": "7",
+            "C": "6",
+            "D": "720"
+          },
+          "correctOption": "C",
+          "explanation": "Terdapat satu pemanggilan untuk setiap argumen $6, 5, 4, 3, 2, 1$. Nilai 720 adalah hasil $6!$, bukan $C(6)$.",
+          "feedback": "Satu pemanggilan adalah satu simpul. Untuk L2, rantai berakhir pada $C(1)$, yang tetap dihitung. Untuk L3, hitung mulai dari akar lalu tambahkan dua daun."
+        },
+        {
+          "code": "B4-R-L3",
+          "indicatorCode": "B4-I3",
+          "orderIndex": 3,
+          "questionText": "Pohon $G(2)$ memiliki satu akar dan dua pemanggilan dasar. Jumlah seluruh pemanggilan adalah ...",
+          "options": {
+            "A": "3",
+            "B": "2",
+            "C": "1",
+            "D": "4"
+          },
+          "correctOption": "A",
+          "explanation": "Hitung akar dan kedua daun: $1 + 2 = 3$.",
+          "feedback": "Satu pemanggilan adalah satu simpul. Untuk L2, rantai berakhir pada $C(1)$, yang tetap dihitung. Untuk L3, hitung mulai dari akar lalu tambahkan dua daun."
+        }
+      ]
+    },
+    {
+      "code": "B4-N",
+      "chapterCode": "B4",
+      "packageType": "REINFORCEMENT",
+      "content": {
+        "conceptSummary": "rekursi menyelesaikan masalah melalui pemanggilan dengan ukuran lebih kecil sampai mencapai kasus dasar. Relasi rekurensi menjumlahkan biaya pemanggilan rekursif dan pekerjaan lokal. Banyak hasil yang dikembalikan, banyak pemanggilan, dan banyak operasi aritmetika perlu dibedakan.\n\n**Bacaan konsep:** R7 dan R8.",
+        "sections": [
+          {
+            "indicatorCode": "B4-I1",
+            "title": "Menelusuri saat turun dan saat kembali",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-N-C1",
+            "exampleMarkdown": "Pada `faktorial(6)`, urutan turun $6, 5, 4, 3, 2, 1$ dan nilai kembali $1, 2, 6, 24, 120, 720$. Terdapat 6 pemanggilan dan 5 perkalian. Saat fungsi menunggu hasil anak, pemanggilan itu belum selesai; perkalian dilakukan setelah hasil anak tersedia. Penelusuran perlu membedakan fase turun dan kembali."
+          },
+          {
+            "indicatorCode": "B4-I2",
+            "title": "Mengubah besar pengurangan dan biaya lokal",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-N-C2",
+            "exampleMarkdown": "Sebuah fungsi untuk $n$ ganjil positif berhenti pada $n = 1$ dengan biaya 1. Untuk $n > 1$, fungsi memanggil ukuran $n - 2$ dan melakukan 3 unit pekerjaan lokal. Rekurensinya $T(1) = 1$ dan $T(n) = T(n - 2) + 3$. Pada $n = 9$, urutan argumennya $9, 7, 5, 3, 1$. Ada empat simpul non-dasar, sehingga $T(9) = 4 \\times 3 + 1 = 13$. Jumlah simpul 5 tidak sama dengan biaya total 13."
+          },
+          {
+            "indicatorCode": "B4-I3",
+            "title": "Biaya daun dan simpul internal",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-N-C3",
+            "exampleMarkdown": "Pada pohon $G(8)$ yang membelah dua sampai ukuran 1, jumlah simpul per tingkat adalah $1, 2, 4,$ dan $8$. Total pemanggilan 15, dengan 7 simpul internal dan 8 daun. Jika biaya lokal setiap simpul internal 2 dan setiap daun 1, biaya total $= 7 \\times 2 + 8 \\times 1 = 22$. Biaya ini tidak memasukkan biaya anak lagi ke biaya lokal orang tua."
+          }
+        ],
+        "keyTakeawayTitle": "Jejak faktorial",
+        "keyTakeawayMarkdown": "Mulai dari operasi yang ditanya. Untuk basis 1, kasus dasar menyumbang satu pemanggilan dan nol perkalian. Pakai satuan yang sama pada seluruh relasi rekurensi.",
+        "referenceNote": "Sumber: Presentation 06 slide 3-4; RPS pertemuan 6"
+      },
+      "practiceExercises": [
+        {
+          "code": "B4-N-L1",
+          "indicatorCode": "B4-I1",
+          "orderIndex": 1,
+          "questionText": "Pada `faktorial(7)` dengan kasus dasar 1, banyak pemanggilan dan perkalian adalah ...",
+          "options": {
+            "A": "7 dan 7",
+            "B": "6 dan 7",
+            "C": "6 dan 6",
+            "D": "7 dan 6"
+          },
+          "correctOption": "D",
+          "explanation": "Argumen 7 sampai 1 menghasilkan 7 pemanggilan; hanya enam yang melakukan perkalian."
+        },
+        {
+          "code": "B4-N-L2",
+          "indicatorCode": "B4-I2",
+          "orderIndex": 2,
+          "questionText": "$T(1) = 1$ dan $T(n) = T(n - 2) + 4$ untuk $n$ ganjil positif. $T(7)$ adalah ...",
+          "options": {
+            "A": "13",
+            "B": "12",
+            "C": "16",
+            "D": "7"
+          },
+          "correctOption": "A",
+          "explanation": "Ada tiga langkah non-dasar: $7 \\to 5 \\to 3 \\to 1$. Biaya $= 3 \\times 4 + 1 = 13$."
+        },
+        {
+          "code": "B4-N-L3",
+          "indicatorCode": "B4-I3",
+          "orderIndex": 3,
+          "questionText": "Pohon $G(4)$ memiliki 3 simpul internal dan 4 daun. Jika biaya lokal internal 3 dan daun 2, biaya totalnya ...",
+          "options": {
+            "A": "7",
+            "B": "17",
+            "C": "21",
+            "D": "24"
+          },
+          "correctOption": "B",
+          "explanation": "Jumlahkan biaya lokal: $3 \\times 3 + 4 \\times 2 = 17$."
+        }
+      ]
+    },
+    {
+      "code": "B4-A",
+      "chapterCode": "B4",
+      "packageType": "ADVANCE",
+      "content": {
+        "conceptSummary": "rekursi menyelesaikan masalah melalui pemanggilan dengan ukuran lebih kecil sampai mencapai kasus dasar. Relasi rekurensi menjumlahkan biaya pemanggilan rekursif dan pekerjaan lokal. Banyak hasil yang dikembalikan, banyak pemanggilan, dan banyak operasi aritmetika perlu dibedakan.\n\n**Bacaan konsep:** R7 dan R8.",
+        "sections": [
+          {
+            "indicatorCode": "B4-I1",
+            "title": "Menilai apakah kasus dasar dapat dicapai",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-A-C1",
+            "exampleMarkdown": "Fungsi menerima $n$ ganjil positif dan menurunkan argumen dua setiap langkah. Kasus dasar $n = 1$ dapat dicapai: untuk $n = 11$ urutannya $11, 9, 7, 5, 3, 1$. Jika fungsi yang sama diizinkan menerima $n$ genap tetapi hanya berhenti saat $n = 1$, urutan $10, 8, 6, 4, 2, 0, \\dots$ tidak mencapai dasar. Spesifikasi masukan atau kondisi dasar harus diperbaiki. Dalam contoh biaya berikut, domain selalu dinyatakan terlebih dahulu."
+          },
+          {
+            "indicatorCode": "B4-I2",
+            "title": "Biaya lokal yang berubah",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-A-C2",
+            "exampleMarkdown": "Untuk $n$ bulat positif, $T(1) = 1$ dan $T(n) = T(n - 1) + n$. Setiap pengurangan ukuran tidak menambah biaya konstan; biaya lokalnya mengikuti $n$. Untuk $n = 5$, $T(5) = 5 + 4 + 3 + 2 + 1 = 15$. Secara umum $T(n) = n(n + 1)/2$ dan kelas ketatnya $\\Theta(n^2)$. Satu panggilan anak per simpul belum menjamin biaya linear."
+          },
+          {
+            "indicatorCode": "B4-I3",
+            "title": "Menjumlahkan biaya per tingkat",
+            "explanationMarkdown": "",
+            "exampleCode": "B4-A-C3",
+            "exampleMarkdown": "Pada $n$ pangkat dua, sebuah pohon membelah ukuran menjadi dua sampai 1. Setiap simpul non-dasar berukuran $m$ memakai biaya lokal $m$; setiap daun memakai 1. Untuk $n = 8$, biaya tingkat non-dasar adalah $8$, $2 \\times 4 = 8$, dan $4 \\times 2 = 8$. Delapan daun menambah 8, sehingga total 32. Ada $\\log_2 n$ tingkat non-dasar dengan biaya $n$ tiap tingkat dan $n$ biaya daun:\n\n$$\nT(n) = n \\log_2 n + n \\quad \\text{untuk model biaya tersebut dan } n = 2^k.\n$$\n\nKelas ketatnya $\\Theta(n \\log n)$. Jumlah pemanggilan pada pohon yang sama tetap $2n - 1$; hitungan simpul dan jumlah biaya lokal menjawab pertanyaan berbeda."
+          }
+        ],
+        "keyTakeawayTitle": "Jejak faktorial",
+        "keyTakeawayMarkdown": "Uji apakah setiap cabang benar-benar mencapai basis. Jika argumen berkurang dua dan basisnya 1, hanya masukan ganjil positif yang dijamin mencapai 1.",
+        "referenceNote": "Sumber: Presentation 06 slide 3-4; RPS pertemuan 6"
+      },
+      "practiceExercises": [
+        {
+          "code": "B4-A-L1",
+          "indicatorCode": "B4-I1",
+          "orderIndex": 1,
+          "questionText": "Fungsi berhenti hanya pada $n = 1$ dan memanggil $n - 2$. Masukan yang sesuai agar pasti mencapai dasar adalah ...",
+          "options": {
+            "A": "semua bilangan bulat",
+            "B": "semua bilangan genap positif",
+            "C": "bilangan ganjil positif",
+            "D": "semua bilangan negatif"
+          },
+          "correctOption": "C",
+          "explanation": "Pengurangan dua mempertahankan paritas; bilangan ganjil positif akhirnya mencapai 1."
+        },
+        {
+          "code": "B4-A-L2",
+          "indicatorCode": "B4-I2",
+          "orderIndex": 2,
+          "questionText": "$T(1) = 1$ dan $T(n) = T(n - 1) + n$. Nilai $T(6)$ adalah ...",
+          "options": {
+            "A": "21",
+            "B": "15",
+            "C": "6",
+            "D": "36"
+          },
+          "correctOption": "A",
+          "explanation": "$T(6) = 1 + 2 + 3 + 4 + 5 + 6 = 21$."
+        },
+        {
+          "code": "B4-A-L3",
+          "indicatorCode": "B4-I3",
+          "orderIndex": 3,
+          "questionText": "Pada model biaya per tingkat dalam contoh B4-A-C3, biaya total untuk $n = 16$ adalah ...",
+          "options": {
+            "A": "31",
+            "B": "64",
+            "C": "256",
+            "D": "80"
+          },
+          "correctOption": "D",
+          "explanation": "Ada empat tingkat non-dasar masing-masing berbiaya 16, ditambah 16 daun: $4 \\times 16 + 16 = 80$."
+        }
+      ]
+    },
+    {
+      "code": "B5-R",
+      "chapterCode": "B5",
+      "packageType": "REMEDIAL",
+      "content": {
+        "conceptSummary": "pencarian linear memeriksa elemen satu per satu sampai menemukan kecocokan pertama atau sampai daftar habis. Biaya utama yang dihitung pada bab ini adalah perbandingan kunci pencarian dengan elemen. Rata-rata bergantung pada peluang posisi dan peluang target tidak ada.\n\n**Bacaan konsep:** R9; kaitan kasus dan pertumbuhan dibahas pada R1.",
+        "sections": [
+          {
+            "indicatorCode": "B5-I1",
+            "title": "Mengikuti urutan pemeriksaan",
+            "explanationMarkdown": "",
+            "pseudocode": "cari_linear(A, n, kunci):\n    untuk i = 1 sampai n:\n        jika A[i] = kunci:\n            kembalikan i\n    kembalikan -1",
+            "exampleCode": "B5-R-C1",
+            "exampleMarkdown": "$A = [14, 5, 19, 8, 11, 3]$ dan $\\text{kunci} = 8$. Perbandingan berturut-turut adalah 14 dengan 8, 5 dengan 8, 19 dengan 8, lalu 8 dengan 8. Pencarian berhenti pada posisi 4 sehingga ada 4 perbandingan. Nilai setelah posisi itu tidak diperiksa. Bila kunci muncul berulang, algoritma mengembalikan kecocokan pertama."
+          },
+          {
+            "indicatorCode": "B5-I2",
+            "title": "Menghubungkan posisi dan kasus",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-R-C2",
+            "exampleMarkdown": "Untuk daftar 6 elemen, kunci pada posisi pertama membutuhkan 1 perbandingan. Jika kunci pada posisi keenam, ada 6 perbandingan; jika tidak ada, jumlahnya juga 6. Untuk $n$ elemen, biaya terbaik 1 atau $\\Theta(1)$, sedangkan biaya terburuk $n$ atau $\\Theta(n)$. Semua kasus itu membandingkan masukan dengan ukuran $n$ yang sama."
+          },
+          {
+            "indicatorCode": "B5-I3",
+            "title": "Rata-rata pencarian berhasil",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-R-C3",
+            "exampleMarkdown": "Misalkan kunci pasti ada tepat sekali dalam daftar 7 elemen dan setiap posisi memiliki peluang $1/7$. Biaya pada ketujuh posisi adalah $1, 2, 3, 4, 5, 6,$ dan $7$. Rata-ratanya $28/7 = 4$. Secara umum pada asumsi ini, rata-rata adalah $(n + 1)/2$ dan tumbuh $\\Theta(n)$."
+          }
+        ],
+        "keyTakeawayTitle": "Matriks kasus pencarian",
+        "keyTakeawayMarkdown": "Indeks $A[0]$ di slide adalah elemen pertama. Dalam pseudocode dokumen, posisinya 1. Keduanya memerlukan satu perbandingan bila langsung cocok.",
+        "referenceNote": "Sumber: Presentation 02 slide 10-12; RPS pertemuan 2"
+      },
+      "practiceExercises": [
+        {
+          "code": "B5-R-L1",
+          "indicatorCode": "B5-I1",
+          "orderIndex": 1,
+          "questionText": "Telusuri $A = [12, 4, 9, 7]$ dari kiri. Berapa perbandingan kunci-elemen sampai 9 ditemukan?",
+          "options": {
+            "A": "2",
+            "B": "3",
+            "C": "4",
+            "D": "9"
+          },
+          "correctOption": "B",
+          "explanation": "Nilai 12, 4, dan 9 diperiksa; posisi pertama bernomor 1."
+        },
+        {
+          "code": "B5-R-L2",
+          "indicatorCode": "B5-I2",
+          "orderIndex": 2,
+          "questionText": "Kunci tidak ditemukan dalam daftar 11 elemen. Jumlah perbandingan kunci-elemen adalah ...",
+          "options": {
+            "A": "1",
+            "B": "10",
+            "C": "12",
+            "D": "11"
+          },
+          "correctOption": "D",
+          "explanation": "Seluruh 11 elemen dibandingkan sebelum menyatakan kunci tidak ada."
+        },
+        {
+          "code": "B5-R-L3",
+          "indicatorCode": "B5-I3",
+          "orderIndex": 3,
+          "questionText": "Kunci pasti ada tepat sekali dalam daftar 9 elemen dengan peluang posisi sama. Rata-rata jumlah perbandingan adalah ...",
+          "options": {
+            "A": "5",
+            "B": "4",
+            "C": "9",
+            "D": "4,5"
+          },
+          "correctOption": "A",
+          "explanation": "$(9 + 1)/2 = 5$. Rumus ini memakai asumsi pencarian berhasil dengan peluang posisi seragam.",
+          "feedback": "Peluang setiap posisi adalah $1/9$ karena target pasti ada tepat sekali dan posisinya seragam. Maka $E[C] = (1 + 2 + \\dots + 9)/9 = 5$. Jika target absen, biayanya 9 untuk kejadian tersebut."
+        }
+      ]
+    },
+    {
+      "code": "B5-N",
+      "chapterCode": "B5",
+      "packageType": "REINFORCEMENT",
+      "content": {
+        "conceptSummary": "pencarian linear memeriksa elemen satu per satu sampai menemukan kecocokan pertama atau sampai daftar habis. Biaya utama yang dihitung pada bab ini adalah perbandingan kunci pencarian dengan elemen. Rata-rata bergantung pada peluang posisi dan peluang target tidak ada.\n\n**Bacaan konsep:** R9; kaitan kasus dan pertumbuhan dibahas pada R1.",
+        "sections": [
+          {
+            "indicatorCode": "B5-I1",
+            "title": "Menelusuri kunci berulang",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-N-C1",
+            "exampleMarkdown": "Pada $A = [6, 18, 4, 18, 9, 2]$, pencarian kunci 18 berhenti pada posisi 2 dengan 2 perbandingan. Kemunculan pada posisi 4 tidak diperiksa. Untuk kunci 7, seluruh 6 elemen diperiksa dan fungsi mengembalikan $-1$. Nilai yang dikembalikan bukan jumlah perbandingan; $-1$ hanya penanda tidak ditemukan."
+          },
+          {
+            "indicatorCode": "B5-I2",
+            "title": "Menjelaskan biaya pada daftar yang sudah terurut",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-N-C2",
+            "exampleMarkdown": "Daftar $[2, 5, 8, 12, 17, 21]$ sudah terurut, tetapi pseudocode B5-R tetap memeriksa elemen satu per satu dan hanya berhenti ketika sama atau daftar habis. Untuk kunci 1 yang tidak ada, tetap dilakukan 6 perbandingan. Sifat terurut saja tidak mengubah algoritma. Dengan pseudocode tersebut, kasus terburuk tetap $\\Theta(n)$."
+          },
+          {
+            "indicatorCode": "B5-I3",
+            "title": "Memasukkan kemungkinan target tidak ada",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-N-C3",
+            "exampleMarkdown": "Daftar berisi 9 elemen unik. Peluang kunci tidak ada 0,25; jika ada, masing-masing posisi sama mungkin. Rata-rata ketika berhasil adalah 5 dan ketika gagal adalah 9. Gabungan rata-rata $= 0,75 \\times 5 + 0,25 \\times 9 = 6$. Probabilitas keberhasilan dan kegagalan sudah mencakup seluruh kejadian.\n\n$$\nE[C] = (1 - q)\\frac{n + 1}{2} + qn\n$$\n\nPada rumus ini $q$ adalah peluang target tidak ada; peluang posisi yang sama diberlakukan dengan syarat target ada. Jika $q = 0$, model kembali ke pencarian yang selalu berhasil."
+          }
+        ],
+        "keyTakeawayTitle": "Matriks kasus pencarian",
+        "keyTakeawayMarkdown": "Target di tengah pada slide membantu membayangkan biaya tipikal. Jika target pasti ada dan posisi 1 sampai $n$ sama mungkin, nilai eksaknya $(n + 1)/2$.",
+        "referenceNote": "Sumber: Presentation 02 slide 10-12; RPS pertemuan 2"
+      },
+      "practiceExercises": [
+        {
+          "code": "B5-N-L1",
+          "indicatorCode": "B5-I1",
+          "orderIndex": 1,
+          "questionText": "$A = [3, 16, 8, 16, 5]$. Untuk kunci 16, fungsi B5-R mengembalikan posisi dan memakai perbandingan sebanyak ...",
+          "options": {
+            "A": "4 dan 4",
+            "B": "2 dan 5",
+            "C": "2 dan 2",
+            "D": "4 dan 2"
+          },
+          "correctOption": "C",
+          "explanation": "Algoritma berhenti pada kecocokan pertama di posisi 2 dan telah membuat 2 perbandingan."
+        },
+        {
+          "code": "B5-N-L2",
+          "indicatorCode": "B5-I2",
+          "orderIndex": 2,
+          "questionText": "Pada daftar terurut berisi 13 elemen, kunci tidak ada. Pseudocode B5-R tanpa penghentian berdasar urutan memakai ... perbandingan.",
+          "options": {
+            "A": "13",
+            "B": "1",
+            "C": "6",
+            "D": "12"
+          },
+          "correctOption": "A",
+          "explanation": "Kode tidak memanfaatkan urutan untuk berhenti lebih cepat, sehingga seluruh elemen diperiksa."
+        },
+        {
+          "code": "B5-N-L3",
+          "indicatorCode": "B5-I3",
+          "orderIndex": 3,
+          "questionText": "$n = 7$, peluang gagal 0,5, dan posisi target seragam jika berhasil. Rata-rata biaya adalah ...",
+          "options": {
+            "A": "4",
+            "B": "5",
+            "C": "7",
+            "D": "5,5"
+          },
+          "correctOption": "D",
+          "explanation": "Rata-rata saat berhasil $(7 + 1)/2 = 4$. Gabungkan $0,5 \\times 4 + 0,5 \\times 7 = 5,5$."
+        }
+      ]
+    },
+    {
+      "code": "B5-A",
+      "chapterCode": "B5",
+      "packageType": "ADVANCE",
+      "content": {
+        "conceptSummary": "pencarian linear memeriksa elemen satu per satu sampai menemukan kecocokan pertama atau sampai daftar habis. Biaya utama yang dihitung pada bab ini adalah perbandingan kunci pencarian dengan elemen. Rata-rata bergantung pada peluang posisi dan peluang target tidak ada.\n\n**Bacaan konsep:** R9; kaitan kasus dan pertumbuhan dibahas pada R1.",
+        "sections": [
+          {
+            "indicatorCode": "B5-I1",
+            "title": "Memisahkan nilai elemen dan posisi",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-A-C1",
+            "exampleMarkdown": "$A = [25, 7, 42, 13, 31, 7, 18]$ dan $\\text{kunci} = 7$. Nilai kunci 7, posisi hasil 2, dan jumlah perbandingan 2 merupakan tiga informasi berbeda. Jika $\\text{kunci} = 18$, hasil posisinya 7 dan jumlah perbandingan 7. Jika $\\text{kunci} = 99$, hasil $-1$ dan jumlah perbandingan tetap 7. Penelusuran mengikuti urutan data, bukan besar nilai kunci."
+          },
+          {
+            "indicatorCode": "B5-I2",
+            "title": "Kasus pada kumpulan masukan yang dibatasi",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-A-C2",
+            "exampleMarkdown": "Daftar berisi 10 elemen dan kunci dijamin ada hanya pada posisi 3 sampai 7. Algoritma tetap memulai pemeriksaan dari posisi 1. Dalam kumpulan masukan terbatas ini, biaya terbaik 3 dan terburuk 7. Jika jaminan keberadaan dihapus sehingga kunci mungkin tidak ada, biaya terburuk kembali 10. Nyatakan kumpulan masukan yang diizinkan sebelum menentukan ekstremnya."
+          },
+          {
+            "indicatorCode": "B5-I3",
+            "title": "Distribusi posisi yang tidak seragam",
+            "explanationMarkdown": "",
+            "exampleCode": "B5-A-C3",
+            "exampleMarkdown": "Pada daftar 4 elemen unik, peluang target berada pada posisi 1, 2, 3, dan 4 berturut-turut 0,4; 0,1; 0,1; 0,1. Peluang tidak ada 0,3. Seluruh peluang berjumlah 1. Biaya rata-ratanya $= 1(0,4) + 2(0,1) + 3(0,1) + 4(0,1) + 4(0,3) = 2,5$. Peluang posisi di sini adalah peluang langsung, bukan peluang bersyarat setelah keberhasilan.\n\n$$\nE[C] = \\sum_{i=1}^{n} i \\, p_i + n \\, q, \\qquad \\sum_{i=1}^{n} p_i + q = 1\n$$\n\nRumus $(n + 1)/2$ tidak langsung berlaku pada distribusi ini karena posisi tidak sama mungkin dan target dapat tidak ada."
+          }
+        ],
+        "keyTakeawayTitle": "Matriks kasus pencarian",
+        "keyTakeawayMarkdown": "Jika $p$ adalah peluang target ditemukan dan posisi bersyaratnya seragam, $E[C] = p(n + 1)/2 + (1 - p)n$. Jelaskan perubahan bila peluang lebih berat di awal daftar.",
+        "referenceNote": "Sumber: Presentation 02 slide 10-12; RPS pertemuan 2"
+      },
+      "practiceExercises": [
+        {
+          "code": "B5-A-L1",
+          "indicatorCode": "B5-I1",
+          "orderIndex": 1,
+          "questionText": "$A = [10, 21, 6, 14, 6, 9]$. Untuk kunci 6, kecocokan pertama berada pada posisi ... dan memakai ... perbandingan.",
+          "options": {
+            "A": "3 dan 3",
+            "B": "5 dan 5",
+            "C": "6 dan 6",
+            "D": "3 dan 6"
+          },
+          "correctOption": "A",
+          "explanation": "Posisi 3 adalah kecocokan pertama; kemunculan kedua tidak memengaruhi biaya pemanggilan ini."
+        },
+        {
+          "code": "B5-A-L2",
+          "indicatorCode": "B5-I2",
+          "orderIndex": 2,
+          "questionText": "Pada daftar 12 elemen, kecocokan pertama dijamin di posisi 4 sampai 8. Mulai dari posisi 1. Berapa jumlah perbandingan pada kasus terbaik dan terburuk?",
+          "options": {
+            "A": "1 dan 12",
+            "B": "1 dan 8",
+            "C": "4 dan 8",
+            "D": "4 dan 12"
+          },
+          "correctOption": "C",
+          "explanation": "Posisi paling awal yang diizinkan 4 dan paling akhir 8. Pemeriksaan posisi 1 sampai 3 tetap dilakukan."
+        },
+        {
+          "code": "B5-A-L3",
+          "indicatorCode": "B5-I3",
+          "orderIndex": 3,
+          "questionText": "$n = 3$. Peluang target pada posisi 1, 2, 3 adalah 0,5; 0,2; 0,1 dan peluang tidak ada 0,2. Rata-rata biaya adalah ...",
+          "options": {
+            "A": "1,5",
+            "B": "1,8",
+            "C": "2",
+            "D": "2,5"
+          },
+          "correctOption": "B",
+          "explanation": "$\\text{Biaya} = 1(0,5) + 2(0,2) + 3(0,1) + 3(0,2) = 1,8$. Kejadian tidak ditemukan tetap membutuhkan 3 perbandingan."
+        }
+      ]
+    },
+    {
+      "code": "B6-R",
+      "chapterCode": "B6",
+      "packageType": "REMEDIAL",
+      "content": {
+        "conceptSummary": "Bubble Sort membandingkan elemen bersebelahan; setelah satu lintasan penuh, satu elemen terbesar pada bagian aktif mencapai ujungnya. Merge Sort membagi daftar, mengurutkan bagian, lalu menggabungkannya.\n\n**Bacaan konsep:** R10, R11, dan R12. Pada bab ini Bubble Sort memakai batas yang menyusut tanpa penghentian dini. Hitungan tingkat Merge Sort memakai $n$ pangkat dua.",
+        "sections": [
+          {
+            "indicatorCode": "B6-I1",
+            "title": "Menghitung lintasan Bubble Sort",
+            "explanationMarkdown": "",
+            "pseudocode": "untuk p = 1 sampai n - 1:\n    untuk j = 1 sampai n - p:\n        jika A[j] > A[j + 1]:\n            tukar A[j] dan A[j + 1]",
+            "exampleCode": "B6-R-C1",
+            "exampleMarkdown": "Untuk $n = 5$, jumlah perbandingan per lintasan adalah $4, 3, 2,$ dan $1$. Total 10. Secara umum jumlahnya $n(n - 1)/2$ dan tumbuh $\\Theta(n^2)$. Pada kode ini, daftar yang sudah terurut tetap menjalani seluruh perbandingan; banyak pertukaran dapat nol. Jadi perbandingan dan pertukaran tidak boleh disamakan."
+          },
+          {
+            "indicatorCode": "B6-I2",
+            "title": "Tingkat pembagian Merge Sort",
+            "explanationMarkdown": "",
+            "exampleCode": "B6-R-C2",
+            "exampleMarkdown": "Daftar berukuran 8 dibagi menjadi dua bagian berukuran 4, lalu empat bagian berukuran 2, lalu delapan bagian berukuran 1. Ada 3 langkah pembagian dari akar sampai daun, yaitu $\\log_2 8$. Jika suatu model menghitung satu penulisan keluaran bagi setiap elemen pada setiap tingkat penggabungan, biaya penulisannya 8 per tingkat dan totalnya 24. Model ini tidak memasukkan penyalinan tambahan di luar keluaran penggabungan."
+          },
+          {
+            "indicatorCode": "B6-I3",
+            "title": "Membandingkan dengan operasi yang sama",
+            "explanationMarkdown": "",
+            "exampleCode": "B6-R-C3",
+            "exampleMarkdown": "Untuk $n = 8$, Bubble Sort di atas melakukan $7 + 6 + \\dots + 1 = 28$ perbandingan elemen. Model batas terburuk Merge Sort memberi paling banyak 17 perbandingan elemen untuk ukuran yang sama. Kedua angka dapat dibandingkan karena sama-sama menghitung perbandingan. Angka 24 pada contoh sebelumnya menghitung penulisan, sehingga tidak dipakai sebagai pembanding jumlah perbandingan Bubble Sort."
+          }
+        ],
+        "keyTakeawayTitle": "Pohon biaya pengurutan",
+        "keyTakeawayMarkdown": "Pada Bubble Sort, batas loop dalam menyusut setiap lintasan. Pada Merge Sort, gambarkan pembagian ukuran $n, n/2, \\dots, 1$ sebelum menghitung biaya gabung.",
+        "referenceNote": "Sumber: RPS pertemuan 5; Presentation 05 slide 7; Pertemuan 10 slide 2-5"
+      },
+      "practiceExercises": [
+        {
+          "code": "B6-R-L1",
+          "indicatorCode": "B6-I1",
+          "orderIndex": 1,
+          "questionText": "Bubble Sort pada 6 elemen menjalankan semua lintasan. Batas loop dalam mulai dari 5 dan berkurang satu tiap lintasan. Berapa total perbandingan?",
+          "options": {
+            "A": "12",
+            "B": "15",
+            "C": "18",
+            "D": "36"
+          },
+          "correctOption": "B",
+          "explanation": "Jumlah $5 + 4 + 3 + 2 + 1 = 15$ atau $6 \\times 5/2 = 15$.",
+          "feedback": "L1 menghitung perbandingan per lintasan. L2 menghitung langkah pembagian, tanpa menghitung akar sebagai langkah. L3 membandingkan jumlah perbandingan elemen. Jangan gunakan model penulisan per tingkat untuk L3."
+        },
+        {
+          "code": "B6-R-L2",
+          "indicatorCode": "B6-I2",
+          "orderIndex": 2,
+          "questionText": "Merge Sort membagi 16 elemen secara seimbang sampai satu elemen. Banyak langkah pembagian dari akar sampai daun adalah ...",
+          "options": {
+            "A": "2",
+            "B": "3",
+            "C": "4",
+            "D": "8"
+          },
+          "correctOption": "C",
+          "explanation": "Urutan ukuran $16 \\to 8 \\to 4 \\to 2 \\to 1$ memiliki empat langkah pembagian. Jika simpul akar ikut dihitung sebagai satu tingkat simpul, ada lima tingkat simpul; pertanyaan ini meminta langkah pembagian.",
+          "feedback": "L1 menghitung perbandingan per lintasan. L2 menghitung langkah pembagian, tanpa menghitung akar sebagai langkah. L3 membandingkan jumlah perbandingan elemen. Jangan gunakan model penulisan per tingkat untuk L3."
+        },
+        {
+          "code": "B6-R-L3",
+          "indicatorCode": "B6-I3",
+          "orderIndex": 3,
+          "questionText": "Untuk $n = 8$, Bubble Sort memakai 28 perbandingan dan batas terburuk Merge Sort 17. Selisih kedua jumlah tersebut adalah ...",
+          "options": {
+            "A": "11",
+            "B": "17",
+            "C": "28",
+            "D": "45"
+          },
+          "correctOption": "A",
+          "explanation": "Selisih $28 - 17 = 11$ perbandingan. Perhatikan bahwa kedua angka memakai operasi yang sama.",
+          "feedback": "L1 menghitung perbandingan per lintasan. L2 menghitung langkah pembagian, tanpa menghitung akar sebagai langkah. L3 membandingkan jumlah perbandingan elemen. Jangan gunakan model penulisan per tingkat untuk L3."
+        }
+      ]
+    },
+    {
+      "code": "B6-N",
+      "chapterCode": "B6",
+      "packageType": "REINFORCEMENT",
+      "content": {
+        "conceptSummary": "Bubble Sort membandingkan elemen bersebelahan; setelah satu lintasan penuh, satu elemen terbesar pada bagian aktif mencapai ujungnya. Merge Sort membagi daftar, mengurutkan bagian, lalu menggabungkannya.\n\n**Bacaan konsep:** R10, R11, dan R12. Pada bab ini Bubble Sort memakai batas yang menyusut tanpa penghentian dini. Hitungan tingkat Merge Sort memakai $n$ pangkat dua.",
+        "sections": [
+          {
+            "indicatorCode": "B6-I1",
+            "title": "Menghitung sebagian lintasan",
+            "explanationMarkdown": "",
+            "exampleCode": "B6-N-C1",
+            "exampleMarkdown": "Pada $n = 9$, dua lintasan pertama Bubble Sort melakukan $8 + 7 = 15$ perbandingan. Seluruh lintasan melakukan $9 \\times 8/2 = 36$. Batas bagian aktif berkurang satu setiap lintasan karena posisi ujung yang sudah benar tidak perlu dibandingkan kembali. Hitungan ini bergantung pada pseudocode yang diberikan, bukan pada semua kemungkinan varian Bubble Sort."
+          },
+          {
+            "indicatorCode": "B6-I2",
+            "title": "Biaya perbandingan per tingkat penggabungan",
+            "explanationMarkdown": "Untuk dua bagian terurut yang masing-masing tidak kosong, dengan jumlah elemen $m$, penggabungan standar memerlukan paling banyak $m - 1$ perbandingan elemen. Setelah salah satu bagian habis, sisanya disalin tanpa perbandingan antar-elemen dari kedua bagian.",
+            "exampleCode": "B6-N-C2",
+            "exampleMarkdown": "Untuk $n = 16$, hitung penggabungan dari bagian kecil menuju besar:\n\n| Ukuran hasil setiap penggabungan | Banyak penggabungan | Batas perbandingan per penggabungan | Batas total per tingkat |\n| :---: | :---: | :---: | :---: |\n| 2 | 8 | 1 | 8 |\n| 4 | 4 | 3 | 12 |\n| 8 | 2 | 7 | 14 |\n| 16 | 1 | 15 | 15 |\n\nJumlah batasnya $8 + 12 + 14 + 15 = 49$. Biaya perbandingan setiap tingkat tidak selalu tepat $n$; pernyataan biaya $\\Theta(n)$ per tingkat merupakan gambaran pertumbuhan, bukan persamaan hitungan eksak untuk semua tingkat."
+          },
+          {
+            "indicatorCode": "B6-I3",
+            "title": "Membandingkan model pada ukuran tertentu",
+            "explanationMarkdown": "",
+            "exampleCode": "B6-N-C3",
+            "exampleMarkdown": "Pada $n = 16$, Bubble Sort memakai 120 perbandingan. Batas terburuk Merge Sort adalah 49, sehingga selisihnya 71. Pertumbuhan kedua model adalah $\\Theta(n^2)$ dan $\\Theta(n \\log n)$. Membandingkan model operasi tidak secara otomatis memberikan perbandingan waktu dalam detik karena konstanta implementasi dan operasi lain belum dihitung."
+          }
+        ],
+        "keyTakeawayTitle": "Pohon biaya pengurutan",
+        "keyTakeawayMarkdown": "Dengan $n$ pangkat dua, ada $\\log_2 n$ tingkat penggabungan. Satu penulisan per elemen memberi $n$ penulisan per tingkat. Untuk perbandingan elemen, setiap gabungan $m$ elemen memakai paling banyak $m - 1$.",
+        "referenceNote": "Sumber: RPS pertemuan 5; Presentation 05 slide 7; Pertemuan 10 slide 2-5"
+      },
+      "practiceExercises": [
+        {
+          "code": "B6-N-L1",
+          "indicatorCode": "B6-I1",
+          "orderIndex": 1,
+          "questionText": "Pada $n = 10$, tiga lintasan pertama Bubble Sort melakukan ... perbandingan.",
+          "options": {
+            "A": "27",
+            "B": "30",
+            "C": "45",
+            "D": "24"
+          },
+          "correctOption": "D",
+          "explanation": "Tiga lintasan pertama berbiaya 9, 8, dan 7; jumlahnya 24."
+        },
+        {
+          "code": "B6-N-L2",
+          "indicatorCode": "B6-I2",
+          "orderIndex": 2,
+          "questionText": "Pada $n = 16$, tingkat penggabungan yang menghasilkan bagian berukuran 4 terdiri atas empat penggabungan. Batas total perbandingannya adalah ...",
+          "options": {
+            "A": "4",
+            "B": "12",
+            "C": "16",
+            "D": "15"
+          },
+          "correctOption": "B",
+          "explanation": "Setiap penggabungan empat elemen memakai paling banyak 3 perbandingan. Empat penggabungan menghasilkan batas 12."
+        },
+        {
+          "code": "B6-N-L3",
+          "indicatorCode": "B6-I3",
+          "orderIndex": 3,
+          "questionText": "Bubble Sort pada $n = 16$ memakai 120 perbandingan dan model batas Merge Sort memberi 49. Selisihnya adalah ...",
+          "options": {
+            "A": "49",
+            "B": "60",
+            "C": "71",
+            "D": "169"
+          },
+          "correctOption": "C",
+          "explanation": "$120 - 49 = 71$. Semua biaya dihitung pada $n$ yang sama dan operasi perbandingan yang sama."
+        }
+      ]
+    },
+    {
+      "code": "B6-A",
+      "chapterCode": "B6",
+      "packageType": "ADVANCE",
+      "content": {
+        "conceptSummary": "Bubble Sort membandingkan elemen bersebelahan; setelah satu lintasan penuh, satu elemen terbesar pada bagian aktif mencapai ujungnya. Merge Sort membagi daftar, mengurutkan bagian, lalu menggabungkannya.\n\n**Bacaan konsep:** R10, R11, dan R12. Pada bab ini Bubble Sort memakai batas yang menyusut tanpa penghentian dini. Hitungan tingkat Merge Sort memakai $n$ pangkat dua.",
+        "sections": [
+          {
+            "indicatorCode": "B6-I1",
+            "title": "Menguji perubahan varian Bubble Sort",
+            "explanationMarkdown": "",
+            "exampleCode": "B6-A-C1",
+            "exampleMarkdown": "Pada daftar terurut berisi 12 elemen, kode tanpa penghentian dini tetap melakukan 66 perbandingan. Jika ditambahkan penanda pertukaran dan algoritma berhenti setelah satu lintasan tanpa pertukaran, daftar terurut itu hanya memerlukan 11 perbandingan. Varian pertama tetap $\\Theta(n^2)$ untuk kasus terbaik; varian kedua memiliki kasus terbaik $\\Theta(n)$. Kasus terburuk kedua varian masih $\\Theta(n^2)$. Nyatakan variannya sebelum memberi kelas kompleksitas."
+          },
+          {
+            "indicatorCode": "B6-I2",
+            "title": "Menurunkan batas terburuk Merge Sort",
+            "explanationMarkdown": "Pada $n = 2^k$, tingkat penggabungan dengan ukuran hasil $2^j$ memiliki $n/2^j$ penggabungan, masing-masing paling banyak $2^j - 1$ perbandingan. Batas total tingkat itu adalah $n - n/2^j$. Jumlahkan dari $j = 1$ sampai $k$:\n\n$$\nW(n) = \\sum_{j=1}^{\\log_2 n} \\left(n - \\frac{n}{2^j}\\right) = n \\log_2 n - n + 1.\n$$",
+            "exampleCode": "B6-A-C2",
+            "exampleMarkdown": "Untuk $n = 32$, tingkat-tingkat penggabungan memberi batas $16, 24, 28, 30,$ dan $31$. Totalnya 129, sama dengan $32 \\times 5 - 32 + 1$. $W(n)$ adalah model jumlah perbandingan pada kasus terburuk untuk penggabungan standar, bukan jumlah perbandingan semua masukan. Kompleksitasnya $\\Theta(n \\log n)$."
+          },
+          {
+            "indicatorCode": "B6-I3",
+            "title": "Mengukur perubahan ketika ukuran digandakan",
+            "explanationMarkdown": "",
+            "exampleCode": "B6-A-C3",
+            "exampleMarkdown": "Pada Bubble Sort tanpa penghentian dini, $C(16) = 120$ dan $C(32) = 496$, sehingga faktor kenaikannya sekitar 4,13. Pada model terburuk Merge Sort, $W(16) = 49$ dan $W(32) = 129$, dengan faktor sekitar 2,63. Untuk ukuran yang semakin besar, faktor Bubble Sort mendekati 4 dan faktor Merge Sort mendekati 2. Hasil ukuran terbatas tidak harus tepat sama dengan faktor pendekatan asimtotik."
+          }
+        ],
+        "keyTakeawayTitle": "Pohon biaya pengurutan",
+        "keyTakeawayMarkdown": "Pisahkan dua model: jumlah penulisan hasil merge $n \\log_2 n$, sedangkan batas perbandingan terburuk $n \\log_2 n - n + 1$. Bandingkan kedua algoritma dengan satuan dan kasus yang sepadan.",
+        "referenceNote": "Sumber: RPS pertemuan 5; Presentation 05 slide 7; Pertemuan 10 slide 2-5"
+      },
+      "practiceExercises": [
+        {
+          "code": "B6-A-L1",
+          "indicatorCode": "B6-I1",
+          "orderIndex": 1,
+          "questionText": "Daftar terurut berisi 15 elemen diproses Bubble Sort dengan penghentian setelah satu lintasan tanpa pertukaran. Perbandingan yang dilakukan adalah ...",
+          "options": {
+            "A": "14",
+            "B": "15",
+            "C": "105",
+            "D": "225"
+          },
+          "correctOption": "A",
+          "explanation": "Satu lintasan pertama melakukan $n - 1 = 14$ perbandingan, tidak menemukan pertukaran, lalu berhenti."
+        },
+        {
+          "code": "B6-A-L2",
+          "indicatorCode": "B6-I2",
+          "orderIndex": 2,
+          "questionText": "Model $W(n) = n \\log_2 n - n + 1$ untuk $n = 8$ menghasilkan ... perbandingan kasus terburuk.",
+          "options": {
+            "A": "24",
+            "B": "28",
+            "C": "17",
+            "D": "15"
+          },
+          "correctOption": "C",
+          "explanation": "$8 \\times 3 - 8 + 1 = 17$. Ini berbeda dari model penulisan $n \\log_2 n$ yang menghasilkan 24."
+        },
+        {
+          "code": "B6-A-L3",
+          "indicatorCode": "B6-I3",
+          "orderIndex": 3,
+          "questionText": "Model $W$ memberi $W(16) = 49$ dan $W(32) = 129$. Faktor kenaikan eksaknya adalah ...",
+          "options": {
+            "A": "2",
+            "B": "4",
+            "C": "49/129",
+            "D": "129/49"
+          },
+          "correctOption": "D",
+          "explanation": "Faktor kenaikan adalah biaya baru dibagi biaya lama, yaitu $129/49 \\approx 2,63$."
+        }
+      ]
+    }
+  ]
+}
